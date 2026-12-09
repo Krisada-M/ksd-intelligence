@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
 import { it } from 'node:test';
 import {
@@ -66,7 +66,16 @@ it('pinGit and pinEnvironment record commits and dirty state, never paths', () =
 });
 
 it('provisionRuntime installs the pinned runtime offline, and never under the real home', async () => {
-  await assert.rejects(provisionRuntime(homedir()), /private home/);
+  const accountHome = userInfo().homedir;
+  await assert.rejects(provisionRuntime(accountHome), /private home/);
+  // A harness runs with HOME set to its private home; the guard must still know the real one.
+  const saved = process.env.HOME;
+  process.env.HOME = tmpdir();
+  try {
+    await assert.rejects(provisionRuntime(accountHome), /private home/);
+  } finally {
+    process.env.HOME = saved;
+  }
   const scratch = mkdtempSync(join(tmpdir(), 'ei-perf-env-'));
   const home = join(scratch, 'home');
   try {

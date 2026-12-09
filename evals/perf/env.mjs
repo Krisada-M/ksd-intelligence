@@ -2,13 +2,17 @@
 // what a run is read against, summary statistics and raw evidence. Node built-ins only.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { arch, cpus, homedir, platform, release, totalmem } from 'node:os';
+import { arch, cpus, platform, release, totalmem, userInfo } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 /** Root of the checkout whose `dist/` the harnesses run. */
 export const engineRoot = fileURLToPath(new URL('../..', import.meta.url));
+
+// The account's home from the password database: `homedir()` follows `$HOME`, which a harness
+// sets to its private home, and would then let the guard below pass on the real one.
+const accountHome = userInfo().homedir;
 
 function git(dir, ...args) {
   return execFileSync('git', ['-C', dir, ...args], {
@@ -23,7 +27,7 @@ function git(dir, ...args) {
  * so a measurement never depends on, or changes, the user's own runtime.
  */
 export async function provisionRuntime(home) {
-  if (resolve(home) === resolve(homedir())) {
+  if (resolve(home) === resolve(accountHome)) {
     throw new Error('provisionRuntime needs a private home; it replaces the runtime under it');
   }
   const install = join(home, 'install');
@@ -135,8 +139,8 @@ export function hostLoad() {
   return null;
 }
 
-/** Replaces the home directory in text with `~`, so evidence never carries a personal path. */
-export function redact(text, home = homedir()) {
+/** Replaces the account's home directory in text with `~`: evidence carries no personal path. */
+export function redact(text, home = accountHome) {
   return text.replaceAll(home, '~');
 }
 
