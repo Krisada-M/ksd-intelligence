@@ -1,0 +1,380 @@
+{
+  "kind": "perf-06-search-eval",
+  "date": "2026-12-09T16:47:00.940Z",
+  "corpus": {
+    "name": "mono",
+    "commit": null,
+    "dirty": null,
+    "nodeModules": "absent",
+    "probeFile": "packages/payments/src/manual.ts"
+  },
+  "environment": {
+    "engine": {
+      "commit": "58fba26e57559acd1d603a2de2c55ae1feea7902",
+      "branch": "perf-06-search-eval",
+      "dirty": true
+    },
+    "node": "v24.21.0",
+    "platform": {
+      "os": "linux",
+      "arch": "x64",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "cpu": "AMD Ryzen 7 8700F 8-Core Processor",
+      "logicalCpus": 12,
+      "memoryBytes": 16771719168
+    },
+    "corpora": [
+      {
+        "name": "mono",
+        "commit": null,
+        "dirty": null
+      }
+    ]
+  },
+  "hostLoad": [
+    2.52,
+    1.53,
+    1.01
+  ],
+  "limit": 20,
+  "warmIterations": 3,
+  "commands": [
+    "node evals/search-eval.mjs --corpora <names> --corpus-b-source <path> --out <dir>, wrapped in the shared timing lock (docs/briefs/PERF-README.md)",
+    "HOME=<private home> node dist/adapters/cli/main.js init --root <corpus copy> --json",
+    "HOME=<private home> node dist/adapters/cli/main.js search <query> --limit 20 --json --root <corpus copy>"
+  ],
+  "cases": [
+    {
+      "id": "mono-exact-01",
+      "label": "exact",
+      "split": "dev",
+      "query": "roundMoney",
+      "expected": [
+        {
+          "key": "packages/shared/src/money.ts#roundMoney",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 1,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 91.51449,
+      "warmInProcessMs": [
+        4.675353999999061,
+        4.2209230000007665,
+        3.4888839999985066
+      ]
+    },
+    {
+      "id": "mono-exact-02",
+      "label": "exact",
+      "split": "dev",
+      "query": "runCheckout",
+      "expected": [
+        {
+          "key": "packages/payments/src/checkout-flow.ts#runCheckout",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 5,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 99.839498,
+      "warmInProcessMs": [
+        3.7209640000000945,
+        4.0643790000031,
+        3.748306000001321
+      ]
+    },
+    {
+      "id": "mono-cross-package-01",
+      "label": "cross-package",
+      "split": "dev",
+      "query": "calculate fee",
+      "expected": [
+        {
+          "key": "packages/payments/src/fee.ts#calculateFee",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 7,
+      "firstExpectedRank": 2,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.5,
+      "ndcgAt8": 0.6309297535714574,
+      "ndcgAt20": 0.6309297535714574,
+      "coldProcessMs": 102.96094,
+      "warmInProcessMs": [
+        3.464976999995997,
+        3.6346360000025015,
+        3.686746999999741
+      ]
+    },
+    {
+      "id": "mono-cross-package-02",
+      "label": "cross-package",
+      "split": "dev",
+      "query": "round money amount",
+      "expected": [
+        {
+          "key": "packages/shared/src/money.ts#roundMoney",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 5,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 107.012123,
+      "warmInProcessMs": [
+        3.962019999999029,
+        3.6126530000037747,
+        3.8472879999972065
+      ]
+    },
+    {
+      "id": "mono-cross-package-03",
+      "label": "cross-package",
+      "split": "holdout",
+      "query": "charge handler",
+      "expected": [
+        {
+          "key": "packages/api/src/charge.ts#chargeHandler",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 9,
+      "firstExpectedRank": 6,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.16666666666666666,
+      "ndcgAt8": 0.3562071871080222,
+      "ndcgAt20": 0.3562071871080222,
+      "coldProcessMs": 102.301632,
+      "warmInProcessMs": [
+        4.008340000000317,
+        4.103003999996872,
+        4.044240000002901
+      ]
+    },
+    {
+      "id": "mono-cross-package-04",
+      "label": "cross-package",
+      "split": "dev",
+      "query": "stripe processor",
+      "expected": [
+        {
+          "key": "packages/payments/src/stripe.ts#StripeProcessor",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 6,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 97.669483,
+      "warmInProcessMs": [
+        3.5176490000012564,
+        3.7290589999975055,
+        4.496878999998444
+      ]
+    },
+    {
+      "id": "mono-cross-package-05",
+      "label": "cross-package",
+      "split": "dev",
+      "query": "submit checkout from web",
+      "expected": [
+        {
+          "key": "apps/web/src/checkout.ts#submit",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 4,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 102.069122,
+      "warmInProcessMs": [
+        4.02554400000372,
+        3.221003999999084,
+        3.5733079999990878
+      ]
+    },
+    {
+      "id": "mono-graph-01",
+      "label": "graph",
+      "split": "dev",
+      "query": "what calls roundMoney",
+      "expected": [
+        {
+          "key": "packages/api/src/report.js#report",
+          "grade": 3
+        },
+        {
+          "key": "packages/payments/src/fee.ts#calculateFee",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 1,
+      "firstExpectedRank": 0,
+      "candidateRecall": 0,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 96.648623,
+      "warmInProcessMs": [
+        3.887817000002542,
+        3.6777000000001863,
+        3.353601000002527
+      ]
+    },
+    {
+      "id": "mono-graph-02",
+      "label": "graph",
+      "split": "dev",
+      "query": "what calls calculateFee",
+      "expected": [
+        {
+          "key": "apps/web/src/checkout.ts#submit",
+          "grade": 3
+        },
+        {
+          "key": "packages/api/src/charge.ts#chargeHandler",
+          "grade": 3
+        },
+        {
+          "key": "packages/payments/src/checkout-flow.ts#lazyFee",
+          "grade": 3
+        },
+        {
+          "key": "packages/payments/src/service.ts#PaymentService.charge",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 7,
+      "firstExpectedRank": 3,
+      "candidateRecall": 0.5,
+      "recallAt8": 0.5,
+      "recallAt20": 0.5,
+      "mrr": 0.3333333333333333,
+      "ndcgAt8": 0.36331756126716835,
+      "ndcgAt20": 0.36331756126716835,
+      "coldProcessMs": 94.9042,
+      "warmInProcessMs": [
+        3.580229999999574,
+        3.839663999999175,
+        3.459575999993831
+      ]
+    }
+  ],
+  "aggregates": {
+    "overall": {
+      "n": 9,
+      "candidateRecall": 0.8333333333333334,
+      "recallAt8": 0.8333333333333334,
+      "recallAt20": 0.8333333333333334,
+      "mrr": 0.6666666666666665,
+      "ndcgAt8": 0.7056060557718498,
+      "ndcgAt20": 0.7056060557718498
+    },
+    "byLabel": {
+      "exact": {
+        "n": 2,
+        "candidateRecall": 1,
+        "recallAt8": 1,
+        "recallAt20": 1,
+        "mrr": 1,
+        "ndcgAt8": 1,
+        "ndcgAt20": 1
+      },
+      "cross-package": {
+        "n": 5,
+        "candidateRecall": 1,
+        "recallAt8": 1,
+        "recallAt20": 1,
+        "mrr": 0.7333333333333334,
+        "ndcgAt8": 0.797427388135896,
+        "ndcgAt20": 0.797427388135896
+      },
+      "graph": {
+        "n": 2,
+        "candidateRecall": 0.25,
+        "recallAt8": 0.25,
+        "recallAt20": 0.25,
+        "mrr": 0.16666666666666666,
+        "ndcgAt8": 0.18165878063358418,
+        "ndcgAt20": 0.18165878063358418
+      }
+    },
+    "bySplit": {
+      "dev": {
+        "n": 8,
+        "candidateRecall": 0.8125,
+        "recallAt8": 0.8125,
+        "recallAt20": 0.8125,
+        "mrr": 0.7291666666666666,
+        "ndcgAt8": 0.7492809143548282,
+        "ndcgAt20": 0.7492809143548282
+      },
+      "holdout": {
+        "n": 1,
+        "candidateRecall": 1,
+        "recallAt8": 1,
+        "recallAt20": 1,
+        "mrr": 0.16666666666666666,
+        "ndcgAt8": 0.3562071871080222,
+        "ndcgAt20": 0.3562071871080222
+      }
+    }
+  },
+  "latency": {
+    "coldProcess": {
+      "n": 9,
+      "median": 99.839498,
+      "min": 91.51449,
+      "max": 107.012123,
+      "p95": 107.012123
+    },
+    "warmInProcess": {
+      "n": 27,
+      "median": 3.7290589999975055,
+      "min": 3.221003999999084,
+      "max": 4.675353999999061,
+      "p95": 4.496878999998444
+    }
+  },
+  "determinism": {
+    "repeatedRunsIdentical": true,
+    "coldVsIncrementalIdentical": true,
+    "repeatFirstDiff": null,
+    "coldVsIncrementalFirstDiff": null
+  }
+}
