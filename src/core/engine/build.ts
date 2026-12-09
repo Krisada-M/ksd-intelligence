@@ -3,7 +3,7 @@ import { isRecord } from '../kernel/guards.js';
 import { createEngineHost } from './host.js';
 import { acquireBuildLock } from './lock.js';
 import { chooseRuntime, memoryLimitMb } from './runtime.js';
-import { pinnedTypescriptVersion, resolveTypescript } from './typescript.js';
+import { analysisCompilerPath, pinnedTypescriptVersion, resolveTypescript } from './typescript.js';
 import type { BuildProgress } from '../indexing/ui-progress.js';
 import type { Workspace } from './workspace.js';
 
@@ -87,7 +87,8 @@ async function runLocked(
         ...args,
         root: workspace.root,
         cacheDir: workspace.cacheDir,
-        typescriptPath: typescript.runtime.path,
+        typescriptPath: analysisCompilerPath(typescript),
+        ...(op === 'doctor' ? { referenceTypescriptPath: typescript.runtime.path } : {}),
         ...(options.onHudProgress === undefined ? {} : { hudProgress: true }),
       },
       {

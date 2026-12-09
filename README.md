@@ -39,6 +39,8 @@ ei setup
 
 The setup command provisions a pinned TypeScript runtime in your user cache and may contact the package registry. Verify it later with `ei setup --check`.
 
+After upgrading to the optimized indexer, run `ei setup` again. Full and incremental indexing use the separately checksummed `5.9.3-ksd.1` analysis compiler. `ei doctor --deep --differential 300` checks its index with unmodified TypeScript 5.9.3. An explicit workspace TypeScript override uses that compiler for both.
+
 Configure AGY to launch `ei mcp --root /absolute/path/to/project`. In AGY's MCP settings, use:
 
 ```json

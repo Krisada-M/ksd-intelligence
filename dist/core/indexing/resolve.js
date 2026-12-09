@@ -23,6 +23,7 @@ export class Resolver {
     fileCache = new Map();
     checkerInstance;
     keyAccessInstance;
+    sharedMembersInstance;
     declarationKinds;
     constructor(ts, program, scope) {
         this.ts = ts;
@@ -154,6 +155,72 @@ export class Resolver {
                 nodes.add(first);
         }
         return [...nodes];
+    }
+    /** Roots of a symbol with no declaration: a `Record` or other mapped key, not a written member. */
+    declarationlessRoots(symbol) {
+        return this.checker
+            .getRootSymbols(this.resolveAliases(symbol))
+            .filter((root) => (root.declarations ?? []).length === 0);
+    }
+    /** Declaration-less roots of the contextual property an object-literal member implements. */
+    contextualRoots(node) {
+        const ts = this.ts;
+        if (!(ts.isPropertyAssignment(node) ||
+            ts.isShorthandPropertyAssignment(node) ||
+            ts.isMethodDeclaration(node) ||
+            ts.isGetAccessorDeclaration(node) ||
+            ts.isSetAccessorDeclaration(node)) ||
+            !ts.isObjectLiteralExpression(node.parent)) {
+            return [];
+        }
+        const name = node.name;
+        if (!ts.isIdentifier(name) && !ts.isStringLiteralLike(name) && !ts.isNumericLiteral(name)) {
+            return [];
+        }
+        const type = this.checker.getContextualType(node.parent);
+        if (type === undefined)
+            return [];
+        const roots = [];
+        for (const part of type.isUnion() ? type.types : [type]) {
+            const property = this.checker.getPropertyOfType(this.checker.getApparentType(part), name.text);
+            if (property !== undefined)
+                roots.push(...this.declarationlessRoots(property));
+        }
+        return roots;
+    }
+    /**
+     * Indexed literal members by the declaration-less root of their contextual property. TypeScript
+     * relates every use of a symbol built from such a root (`Readonly<T & Partial<Shape>>` over
+     * `Record` keys) to each member that root types, so the index records those uses as edges too.
+     */
+    sharedTargets(symbol) {
+        const roots = this.declarationlessRoots(symbol);
+        if (roots.length === 0)
+            return [];
+        if (this.sharedMembersInstance === undefined) {
+            const members = new Map();
+            for (const sf of this.program.getSourceFiles()) {
+                if (!this.infoOf(sf).inScope)
+                    continue;
+                for (const [node, key] of this.declarationsOf(sf).keyOf) {
+                    for (const root of this.contextualRoots(node))
+                        members.set(root, [...(members.get(root) ?? []), key]);
+                }
+            }
+            this.sharedMembersInstance = members;
+        }
+        const members = this.sharedMembersInstance;
+        return [...new Set(roots.flatMap((root) => members.get(root) ?? []))];
+    }
+    /** Names of this file's literal members typed by a declaration-less root (see sharedTargets). */
+    sharedMemberNames(sf) {
+        const declarations = this.declarationsOf(sf);
+        const keys = new Set();
+        for (const [node, key] of declarations.keyOf) {
+            if (this.contextualRoots(node).length > 0)
+                keys.add(key);
+        }
+        return declarations.declarations.filter((d) => keys.has(d.key)).map((d) => d.simple);
     }
     moduleTarget(spec, sf) {
         const ts = this.ts;
@@ -359,7 +426,9 @@ export class Resolver {
                 'name' in parent &&
                 parent.name === id);
         };
-        const use = (id, symbol) => {
+        // `shared`: also the literal members a declaration-less root relates (off where the use is
+        // itself a literal member's name, which implements the root rather than reading it).
+        const use = (id, symbol, shared = true) => {
             const at = line(id);
             if ((this.resolveAliases(symbol).declarations ?? []).length === 0) {
                 const names = brokenImports.get(symbol);
@@ -386,6 +455,12 @@ export class Resolver {
                 if (typeof target === 'object' && kind === 'CALLS' && isAbstractOrInterfaceMember(node)) {
                     addGap({ file, line: at, code: 'interface-dispatch', detail: target.key, source });
                 }
+            }
+            if (!shared)
+                return;
+            for (const key of this.sharedTargets(symbol)) {
+                if (key !== source)
+                    addEdge(source, key, kind, at);
             }
         };
         // One contextual type per literal, not per property (it was 28% of resolve time on oh-my-pi).
@@ -433,10 +508,17 @@ export class Resolver {
                 ts.isObjectLiteralExpression(parent.parent)) {
                 for (const property of propertiesOfType(contextualTypeOf(parent.parent), id.text)) {
                     if (!(property.declarations ?? []).includes(parent))
-                        use(id, property);
+                        use(id, property, false);
                 }
                 if (!ts.isShorthandPropertyAssignment(parent))
                     return;
+            }
+            // `<View caption="x" />` and `<View loud />` set the props member the attribute names.
+            if (ts.isJsxAttribute(parent) && parent.name === id && ts.isJsxAttributes(parent.parent)) {
+                for (const property of propertiesOfType(contextualTypeOf(parent.parent), id.text)) {
+                    use(id, property);
+                }
+                return;
             }
             if (isNotUse(id))
                 return;
@@ -484,7 +566,7 @@ export class Resolver {
                 ts.isObjectLiteralExpression(parent.parent)) {
                 for (const property of propertiesOfType(contextualTypeOf(parent.parent), node.text)) {
                     if (!(property.declarations ?? []).includes(parent))
-                        use(node, property);
+                        use(node, property, false);
                 }
                 return;
             }

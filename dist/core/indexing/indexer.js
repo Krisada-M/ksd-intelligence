@@ -661,6 +661,8 @@ export class Indexer {
             let round = [...pending];
             while (round.length > 0) {
                 next = [];
+                // Members typed by a declaration-less root relate to files that never name their file.
+                const sharedNames = new Set();
                 const byGroup = new Map();
                 for (const path of new Set(round)) {
                     if (resolved.has(path) || !indexableNow.has(path))
@@ -674,8 +676,10 @@ export class Indexer {
                         const resolution = source?.resolver.resolveFile(source.sf);
                         resolved.set(path, rowsOf(this.ts, path, source?.sf, source?.resolver.declarationsOf(source.sf), resolution));
                         hud({ phase: 'resolve', done: resolved.size, file: path });
-                        if (resolution === undefined)
+                        if (resolution === undefined || source === undefined)
                             continue;
+                        for (const name of source.resolver.sharedMemberNames(source.sf))
+                            sharedNames.add(name);
                         observableKeysOf.set(path, resolution.observableKeys);
                         if (oldIndex.get(path)?.surface !== resolution.surface || leaks(path)) {
                             markChanged(path);
@@ -683,6 +687,16 @@ export class Indexer {
                     }
                     if (group !== undefined && this.memoryTight(0.5))
                         this.lighten(group);
+                }
+                if (sharedNames.size > 0) {
+                    const list = [...sharedNames];
+                    for (const path of indexableNow) {
+                        if (resolved.has(path))
+                            continue;
+                        const sf = sourceOf(path)?.sf;
+                        if (sf !== undefined && mentionsAnyName(this.ts, sf, sharedNames, list))
+                            next.push(path);
+                    }
                 }
                 round = next;
             }

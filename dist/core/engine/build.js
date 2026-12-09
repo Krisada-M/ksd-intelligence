@@ -3,7 +3,7 @@ import { isRecord } from '../kernel/guards.js';
 import { createEngineHost } from './host.js';
 import { acquireBuildLock } from './lock.js';
 import { chooseRuntime, memoryLimitMb } from './runtime.js';
-import { pinnedTypescriptVersion, resolveTypescript } from './typescript.js';
+import { analysisCompilerPath, pinnedTypescriptVersion, resolveTypescript } from './typescript.js';
 /** Owner commands are long (a cold oh-my-pi build is minutes) but never unbounded. */
 const OWNER_COMMAND_MS = 60 * 60_000;
 /**
@@ -61,7 +61,8 @@ async function runLocked(workspace, op, args, options) {
             ...args,
             root: workspace.root,
             cacheDir: workspace.cacheDir,
-            typescriptPath: typescript.runtime.path,
+            typescriptPath: analysisCompilerPath(typescript),
+            ...(op === 'doctor' ? { referenceTypescriptPath: typescript.runtime.path } : {}),
             ...(options.onHudProgress === undefined ? {} : { hudProgress: true }),
         }, {
             onProgress: options.onHudProgress === undefined

@@ -153,6 +153,7 @@ export class Resolver {
   private readonly fileCache = new Map<TS.SourceFile, FileInfo>();
   private checkerInstance: TS.TypeChecker | undefined;
   private keyAccessInstance: KeyAccess | undefined;
+  private sharedMembersInstance: Map<TS.Symbol, string[]> | undefined;
   private readonly declarationKinds: ReadonlySet<TS.SyntaxKind>;
 
   constructor(
@@ -287,6 +288,78 @@ export class Resolver {
       if (first !== undefined) nodes.add(first);
     }
     return [...nodes];
+  }
+
+  /** Roots of a symbol with no declaration: a `Record` or other mapped key, not a written member. */
+  private declarationlessRoots(symbol: TS.Symbol): TS.Symbol[] {
+    return this.checker
+      .getRootSymbols(this.resolveAliases(symbol))
+      .filter((root) => (root.declarations ?? []).length === 0);
+  }
+
+  /** Declaration-less roots of the contextual property an object-literal member implements. */
+  private contextualRoots(node: TS.Node): TS.Symbol[] {
+    const ts = this.ts;
+    if (
+      !(
+        ts.isPropertyAssignment(node) ||
+        ts.isShorthandPropertyAssignment(node) ||
+        ts.isMethodDeclaration(node) ||
+        ts.isGetAccessorDeclaration(node) ||
+        ts.isSetAccessorDeclaration(node)
+      ) ||
+      !ts.isObjectLiteralExpression(node.parent)
+    ) {
+      return [];
+    }
+    const name = node.name;
+    if (!ts.isIdentifier(name) && !ts.isStringLiteralLike(name) && !ts.isNumericLiteral(name)) {
+      return [];
+    }
+    const type = this.checker.getContextualType(node.parent);
+    if (type === undefined) return [];
+    const roots: TS.Symbol[] = [];
+    for (const part of type.isUnion() ? type.types : [type]) {
+      const property = this.checker.getPropertyOfType(
+        this.checker.getApparentType(part),
+        name.text,
+      );
+      if (property !== undefined) roots.push(...this.declarationlessRoots(property));
+    }
+    return roots;
+  }
+
+  /**
+   * Indexed literal members by the declaration-less root of their contextual property. TypeScript
+   * relates every use of a symbol built from such a root (`Readonly<T & Partial<Shape>>` over
+   * `Record` keys) to each member that root types, so the index records those uses as edges too.
+   */
+  private sharedTargets(symbol: TS.Symbol): string[] {
+    const roots = this.declarationlessRoots(symbol);
+    if (roots.length === 0) return [];
+    if (this.sharedMembersInstance === undefined) {
+      const members = new Map<TS.Symbol, string[]>();
+      for (const sf of this.program.getSourceFiles()) {
+        if (!this.infoOf(sf).inScope) continue;
+        for (const [node, key] of this.declarationsOf(sf).keyOf) {
+          for (const root of this.contextualRoots(node))
+            members.set(root, [...(members.get(root) ?? []), key]);
+        }
+      }
+      this.sharedMembersInstance = members;
+    }
+    const members = this.sharedMembersInstance;
+    return [...new Set(roots.flatMap((root) => members.get(root) ?? []))];
+  }
+
+  /** Names of this file's literal members typed by a declaration-less root (see sharedTargets). */
+  sharedMemberNames(sf: TS.SourceFile): string[] {
+    const declarations = this.declarationsOf(sf);
+    const keys = new Set<string>();
+    for (const [node, key] of declarations.keyOf) {
+      if (this.contextualRoots(node).length > 0) keys.add(key);
+    }
+    return declarations.declarations.filter((d) => keys.has(d.key)).map((d) => d.simple);
   }
 
   private moduleTarget(
@@ -502,7 +575,9 @@ export class Resolver {
       );
     };
 
-    const use = (id: TS.Node, symbol: TS.Symbol): void => {
+    // `shared`: also the literal members a declaration-less root relates (off where the use is
+    // itself a literal member's name, which implements the root rather than reading it).
+    const use = (id: TS.Node, symbol: TS.Symbol, shared = true): void => {
       const at = line(id);
       if ((this.resolveAliases(symbol).declarations ?? []).length === 0) {
         const names = brokenImports.get(symbol);
@@ -531,11 +606,20 @@ export class Resolver {
           addGap({ file, line: at, code: 'interface-dispatch', detail: target.key, source });
         }
       }
+      if (!shared) return;
+      for (const key of this.sharedTargets(symbol)) {
+        if (key !== source) addEdge(source, key, kind, at);
+      }
     };
 
     // One contextual type per literal, not per property (it was 28% of resolve time on oh-my-pi).
-    const contextual = new Map<TS.ObjectLiteralExpression, TS.Type | undefined>();
-    const contextualTypeOf = (literal: TS.ObjectLiteralExpression): TS.Type | undefined => {
+    const contextual = new Map<
+      TS.ObjectLiteralExpression | TS.JsxAttributes,
+      TS.Type | undefined
+    >();
+    const contextualTypeOf = (
+      literal: TS.ObjectLiteralExpression | TS.JsxAttributes,
+    ): TS.Type | undefined => {
       if (!contextual.has(literal)) contextual.set(literal, checker.getContextualType(literal));
       return contextual.get(literal);
     };
@@ -583,9 +667,16 @@ export class Resolver {
         ts.isObjectLiteralExpression(parent.parent)
       ) {
         for (const property of propertiesOfType(contextualTypeOf(parent.parent), id.text)) {
-          if (!(property.declarations ?? []).includes(parent)) use(id, property);
+          if (!(property.declarations ?? []).includes(parent)) use(id, property, false);
         }
         if (!ts.isShorthandPropertyAssignment(parent)) return;
+      }
+      // `<View caption="x" />` and `<View loud />` set the props member the attribute names.
+      if (ts.isJsxAttribute(parent) && parent.name === id && ts.isJsxAttributes(parent.parent)) {
+        for (const property of propertiesOfType(contextualTypeOf(parent.parent), id.text)) {
+          use(id, property);
+        }
+        return;
       }
       if (isNotUse(id)) return;
       const symbol =
@@ -639,7 +730,7 @@ export class Resolver {
         ts.isObjectLiteralExpression(parent.parent)
       ) {
         for (const property of propertiesOfType(contextualTypeOf(parent.parent), node.text)) {
-          if (!(property.declarations ?? []).includes(parent)) use(node, property);
+          if (!(property.declarations ?? []).includes(parent)) use(node, property, false);
         }
         return;
       }

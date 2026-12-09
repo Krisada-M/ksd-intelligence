@@ -94,7 +94,7 @@ export async function doctorDeep(ts, indexer, impact, options) {
         if (db === null)
             throw new Error(`doctor: no published index at ${indexPath(indexer.cacheDir)}`);
         try {
-            report = differential(ts, indexer.root, db, {
+            report = differential(options.referenceTs ?? ts, indexer.root, db, {
                 size: Math.max(0, options.differential),
                 seed: options.seed,
             });
