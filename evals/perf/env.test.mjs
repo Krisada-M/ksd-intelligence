@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { it } from 'node:test';
-import { pinEnvironment, pinGit, redact, summary, writeEvidence } from './env.mjs';
+import {
+  hostLoad,
+  pinEnvironment,
+  pinGit,
+  provisionRuntime,
+  redact,
+  summary,
+  writeEvidence,
+} from './env.mjs';
 
 function repository() {
   const dir = mkdtempSync(join(tmpdir(), 'ei-perf-env-'));
@@ -25,6 +33,11 @@ it('summary gives the median, the range and the nearest-rank p95', () => {
   assert.deepEqual(summary([4, 1, 3, 2]), { n: 4, median: 2.5, min: 1, max: 4, p95: 4 });
   const twenty = Array.from({ length: 19 }, (_, i) => i + 1).concat(100);
   assert.equal(summary(twenty).p95, 19);
+});
+
+it('hostLoad gives three finite numbers or nothing', () => {
+  const load = hostLoad();
+  assert.ok(load === null || (load.length === 3 && load.every((value) => value >= 0)));
 });
 
 it('pinGit and pinEnvironment record commits and dirty state, never paths', () => {
@@ -49,6 +62,24 @@ it('pinGit and pinEnvironment record commits and dirty state, never paths', () =
     assert.equal(JSON.stringify(env).includes(repo.dir), false);
   } finally {
     rmSync(repo.dir, { recursive: true, force: true });
+  }
+});
+
+it('provisionRuntime installs the pinned runtime offline, and never under the real home', async () => {
+  await assert.rejects(provisionRuntime(homedir()), /private home/);
+  const scratch = mkdtempSync(join(tmpdir(), 'ei-perf-env-'));
+  const home = join(scratch, 'home');
+  try {
+    const result = await provisionRuntime(home);
+    assert.equal(result.ok, true);
+    const lib = join(
+      home,
+      '.cache/ksd-intelligence/runtime',
+      `typescript-${result.version}/node_modules/typescript/lib`,
+    );
+    assert.ok(existsSync(join(lib, result.analysisCompiler)));
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
   }
 });
 

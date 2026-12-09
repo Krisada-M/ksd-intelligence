@@ -1,15 +1,67 @@
-// Shared by the performance harnesses (docs/briefs/PERF-README.md): what a run is read against,
-// summary statistics and raw evidence. Node built-ins only; nothing here starts the engine.
+// Shared by the performance harnesses (docs/briefs/PERF-README.md): an isolated engine runtime,
+// what a run is read against, summary statistics and raw evidence. Node built-ins only.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { arch, cpus, homedir, platform, release, totalmem } from 'node:os';
-import { join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+/** Root of the checkout whose `dist/` the harnesses run. */
+export const engineRoot = fileURLToPath(new URL('../..', import.meta.url));
 
 function git(dir, ...args) {
   return execFileSync('git', ['-C', dir, ...args], {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'ignore'],
   }).trim();
+}
+
+/**
+ * Installs the pinned TypeScript runtime and the analysis compiler under `home`, offline, from
+ * the `typescript` package installed next to `dist/`. The engine is then run with `HOME=home`,
+ * so a measurement never depends on, or changes, the user's own runtime.
+ */
+export async function provisionRuntime(home) {
+  if (resolve(home) === resolve(homedir())) {
+    throw new Error('provisionRuntime needs a private home; it replaces the runtime under it');
+  }
+  const install = join(home, 'install');
+  mkdirSync(install, { recursive: true, mode: 0o700 });
+  const require = createRequire(join(engineRoot, 'package.json'));
+  execFileSync(
+    'npm',
+    [
+      'pack',
+      dirname(dirname(require.resolve('typescript'))),
+      '--pack-destination',
+      install,
+      '--silent',
+    ],
+    { stdio: ['ignore', 'ignore', 'inherit'] },
+  );
+  const [tarball] = readdirSync(install).filter((name) => name.endsWith('.tgz'));
+  const engine = await import(
+    pathToFileURL(join(engineRoot, 'dist/core/engine/typescript.js')).href
+  );
+  const check = await engine.setupTypescriptRuntime({
+    version: engine.pinnedTypescriptVersion(),
+    cacheHome: home,
+    spec: join(install, tarball),
+    installer: 'npm',
+    env: {
+      ...process.env,
+      npm_config_offline: 'true',
+      npm_config_cache: join(install, 'npm-cache'),
+    },
+  });
+  if (!check.ok) return check;
+  return {
+    ok: true,
+    version: check.runtime.version,
+    sha256: check.sha256,
+    analysisCompiler: basename(engine.analysisCompilerPath(check)),
+  };
 }
 
 /**
