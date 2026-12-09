@@ -53,7 +53,7 @@ The integration owner alone changes `package.json` scripts, `README.md`, `docs/T
 ## Measurement rules (every PERF task)
 
 - Same repository snapshot, runtime and hardware class before a regression or an improvement is claimed.
-- `evals/perf/env.mjs` pins the engine commit, the corpus commits, Node, OS and hardware, summarises samples and writes raw evidence. Every harness uses it; no second way.
+- `evals/perf/env.mjs` provisions an isolated runtime under a private `HOME` (offline; the real `ei setup` stays owner-run), pins the engine commit, the corpus commits, Node, OS and hardware, summarises samples and writes raw evidence. Every harness uses it; no second way. The engine runs as `HOME=<private home> node dist/adapters/cli/main.js …`.
 - A performance claim needs at least 5 alternating stock and patched runs on a real workload: median and range of wall and phase times, peak RSS, error and work counts. Keep a change only for a measured end-to-end gain, and record the rollback.
 - A stock-versus-patched comparison neutralises the extractor stamp: any indexing edit changes the stamp and forces a cold update on the first run (DESIGN §6.2.1).
 - Profiling is a separate run, never inside a timing run.
