@@ -132,4 +132,29 @@ describe('update soundness: a change reaches a file through types it never names
       after: `unresolved\t${DIR}/a.ts\t2\tarea\tunresolved-name-match\t`,
     });
   });
+
+  it('e. c.ts types a new literal member by a Record key that a.ts reads through d.ts', async () => {
+    await assertSound('mapped', {
+      base: {
+        'd.ts':
+          "export type Keys = 'alpha' | 'beta';\n" +
+          'export type Shape = Record<Keys, number>;\n' +
+          'export const OTHER = { beta: 0 };\n' +
+          'export declare function create<T>(styles: T & Partial<Shape>): Readonly<T & Partial<Shape>>;\n',
+        'c.ts':
+          "import type { Shape } from './d';\nexport const BASE: Partial<Shape> = { alpha: 1 };\n",
+        // a.ts never names c.ts or BASE: only the Record key `beta` relates them.
+        'a.ts':
+          "import { create } from './d';\n" +
+          'export function read(): number {\n' +
+          '  const s = create({ alpha: 1, beta: 2 });\n' +
+          '  return s.beta;\n}\n',
+      },
+      edit: [
+        'c.ts',
+        "import type { Shape } from './d';\nexport const BASE: Partial<Shape> = { alpha: 1, beta: 2 };\n",
+      ],
+      after: edge(key('a.ts', 'read'), key('c.ts', 'BASE.beta')),
+    });
+  });
 });

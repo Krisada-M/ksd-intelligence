@@ -19,6 +19,7 @@
   },
   "files": [
     "dist/",
+    "compiler/",
     "scripts/agy-mcp.mjs",
     "scripts/mcp/",
     "skills/",
@@ -35,7 +36,7 @@
     "node": ">=22.5"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/copy-policy-to-dist.mjs",
+    "build": "node compiler/build.mjs && tsc -p tsconfig.json && node scripts/copy-policy-to-dist.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tests/tsconfig.json --noEmit",
     "test": "npm run build && tsc -p tests/tsconfig.json && node scripts/copy-policy-to-dist.mjs --test-tree && node --import ./tests/policy/helpers/isolated-home.js --test dist-test/tests/core/*.test.js dist-test/tests/workflow/*.test.js tests/policy/*.test.js tests/packaging/*.test.js",
     "check:dist": "npm run build && git diff --exit-code dist/ && node scripts/check-dist-untracked.mjs",

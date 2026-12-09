@@ -55,3 +55,7 @@ Copied at `73fc916` without git history (the M1c no-commit rule blocks `git subt
 | https://github.com/Krisada-M/ksd-engineering at `f8c85ce74dc9d94d73417e032f10b4a17232b754`, `plugins/erosiano-dev/` (MIT) | 21 allowlisted runtime files, compiled modules, declarations and catalog; each exact Git blob ID and mode in `engineering.lock.json` | `src/engineering/`, generated `dist/engineering/` |
 
 The old frozen source is retained for its original tests only. Local sync is explicit and verified; ordinary build/runtime do not fetch upstream. AGY native rule is generated from the pinned balanced policy, with only host-specific command wording adapted.
+
+## Index analysis compiler (`5.9.3-ksd.1`)
+
+`compiler/typescript-5.9.3-ksd.1.cjs.gz` derives from [Microsoft/TypeScript](https://github.com/microsoft/TypeScript/tree/c63de15a992d37f0d6cec03ac7631872838602cb), commit `c63de15a992d37f0d6cec03ac7631872838602cb`, `src/compiler/checker.ts` (published as `typescript@5.9.3/lib/typescript.js`). Apache-2.0; the upstream license and third-party notices ship in `compiler/`. `compiler/build.mjs --write` builds from the hash-pinned npm bytes and `reduce-templates.mjs`; ordinary builds verify the decompressed artifact. The only change narrows candidate pairs in `removeStringLiteralsMatchedByTemplateLiterals` before calling the original predicate. The stock compiler is not modified.

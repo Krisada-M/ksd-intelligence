@@ -178,7 +178,12 @@ const ops = new Map<string, Op>([
       const indexer = indexerFor(args, ts);
       const workspace = await loadWorkspace(indexer.root);
       const size = typeof args.differential === 'number' ? args.differential : 0;
+      const reference =
+        size !== 0 && typeof args.referenceTypescriptPath === 'string'
+          ? await compilerAt(args.referenceTypescriptPath)
+          : ts;
       return doctorDeep(ts, indexer, workspace.config.impact, {
+        referenceTs: reference,
         differential: size,
         onProgress: progress,
         onHudProgress: args.hudProgress === true ? hud : undefined,

@@ -7,6 +7,8 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { gunzipSync } from 'node:zlib';
+import { ANALYSIS_COMPILER, ANALYSIS_COMPILER_SHA, STOCK_COMPILER_SHA, } from '../indexing/compiler-pin.js';
 import { isRecord } from '../kernel/guards.js';
 const run = promisify(execFile);
 // Files the checker cannot work without; their absence means a broken or partial install.
@@ -55,6 +57,12 @@ async function sha256Of(path) {
         .update(await readFile(path))
         .digest('hex');
 }
+/** Workspace opt-in uses the workspace compiler for both indexing and differential checking. */
+export function analysisCompilerPath(check) {
+    if (check.sha256 !== STOCK_COMPILER_SHA)
+        return check.runtime.path;
+    return join(dirname(check.runtime.path), ANALYSIS_COMPILER);
+}
 /** Problems with an installed package, or null when it is complete and at `version`. */
 function inspectPackage(packageDir, version) {
     const pkgFile = join(packageDir, 'package.json');
@@ -87,6 +95,12 @@ export async function checkTypescriptRuntime(options) {
         const sha256 = await sha256Of(path);
         if (sha256 !== manifest.sha256) {
             return { ok: false, reason: 'typescript runtime modified (sha256 mismatch)', fix: SETUP_FIX };
+        }
+        if (sha256 === STOCK_COMPILER_SHA) {
+            const companion = join(dirname(path), ANALYSIS_COMPILER);
+            if (!existsSync(companion) || (await sha256Of(companion)) !== ANALYSIS_COMPILER_SHA) {
+                return { ok: false, reason: 'analysis compiler missing or modified', fix: SETUP_FIX };
+            }
         }
         return { ok: true, runtime: { version: options.version, path, source: 'runtime' }, sha256 };
     }
@@ -163,6 +177,26 @@ export async function setupTypescriptRuntime(options) {
         installer,
         installedAt: new Date().toISOString(),
     };
+    if (options.spec === undefined && manifest.sha256 !== STOCK_COMPILER_SHA) {
+        return { ok: false, reason: 'stock typescript package checksum mismatch', fix: SETUP_FIX };
+    }
+    if (manifest.sha256 === STOCK_COMPILER_SHA) {
+        const asset = join(dirname(ownPackage().file), 'compiler', `${ANALYSIS_COMPILER}.gz`);
+        try {
+            const compiled = gunzipSync(await readFile(asset), { maxOutputLength: 16 * 2 ** 20 });
+            if (createHash('sha256').update(compiled).digest('hex') !== ANALYSIS_COMPILER_SHA) {
+                return { ok: false, reason: 'analysis compiler package checksum mismatch', fix: SETUP_FIX };
+            }
+            await writeFile(join(packageDir, 'lib', ANALYSIS_COMPILER), compiled, { flag: 'wx' });
+        }
+        catch (error) {
+            return {
+                ok: false,
+                reason: `analysis compiler install failed: ${String(error)}`,
+                fix: SETUP_FIX,
+            };
+        }
+    }
     await writeFile(join(dir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, {
         mode: 0o600,
     });

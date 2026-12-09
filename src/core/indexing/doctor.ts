@@ -44,6 +44,8 @@ export async function doctorDeep(
   options: {
     differential: number;
     seed?: number;
+    /** The unmodified compiler is the oracle even when indexing uses the analysis build. */
+    referenceTs?: Ts;
     onProgress?: Progress;
     onHudProgress?: (event: BuildProgress) => void;
   },
@@ -123,7 +125,7 @@ export async function doctorDeep(
     if (db === null)
       throw new Error(`doctor: no published index at ${indexPath(indexer.cacheDir)}`);
     try {
-      report = differential(ts, indexer.root, db, {
+      report = differential(options.referenceTs ?? ts, indexer.root, db, {
         size: Math.max(0, options.differential),
         seed: options.seed,
       });

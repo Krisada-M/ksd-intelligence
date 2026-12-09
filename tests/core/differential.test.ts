@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { appendFile, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { DatabaseSync } from 'node:sqlite';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
@@ -7,9 +8,10 @@ import ts from 'typescript';
 import { differential } from '../../src/core/indexing/differential.js';
 import { doctorDeep } from '../../src/core/indexing/doctor.js';
 import { Indexer } from '../../src/core/indexing/indexer.js';
-import { Graph } from '../../src/core/graph/graph.js';
+import { Graph, type IncomingNode } from '../../src/core/graph/graph.js';
 import { FAILURE_FILE, indexPath, openPublished } from '../../src/storage/sqlite.js';
 import { existsSync } from 'node:fs';
+import { defaultConfig } from '../../src/core/kernel/config.js';
 import { fixtureRepo, impactOf } from './index-helpers.js';
 
 describe('differential test against TypeScript find-references (D36)', () => {
@@ -186,6 +188,123 @@ describe('differential test against TypeScript find-references (D36)', () => {
       }
     } finally {
       await rm(dirname(repo), { recursive: true, force: true });
+    }
+  });
+
+  it('a JSX attribute is a use of the props member it sets, written or shorthand', async () => {
+    const repo = await mkdtemp(join(tmpdir(), 'ei-jsx-'));
+    try {
+      await mkdir(join(repo, 'src'));
+      await writeFile(
+        join(repo, 'tsconfig.json'),
+        '{"compilerOptions":{"strict":true,"jsx":"preserve","types":[]},"include":["src"]}',
+      );
+      await writeFile(
+        join(repo, 'src/view.tsx'),
+        [
+          'declare global { namespace JSX { interface Element {} } }',
+          'export interface Props {',
+          '  caption: string;',
+          '  loud?: boolean;',
+          '}',
+          'export declare function View(p: Props): JSX.Element;',
+          'export function App() {',
+          '  return <View',
+          '    caption="hello"',
+          '    loud',
+          '  />;',
+          '}',
+          '',
+        ].join('\n'),
+      );
+      const cache = join(repo, '.cache');
+      await new Indexer(ts, repo, cache).index({
+        impact: defaultConfig({ include: ['src/**'] }).impact,
+      });
+      const db = openPublished(cache);
+      assert.ok(db);
+      try {
+        assert.deepEqual(differential(ts, repo, db, { size: 0 }).misses, []);
+      } finally {
+        db.close();
+      }
+      const graph = Graph.open(cache);
+      assert.ok(graph);
+      try {
+        for (const member of ['caption', 'loud']) {
+          const found: IncomingNode[] = graph.incoming(`src/view.tsx#Props.${member}`, 1)[0] ?? [];
+          assert.deepEqual(
+            found.map((node) => [node.symbol, node.via, node.lines]),
+            [['src/view.tsx#App', 'REFERENCES', [member === 'caption' ? 9 : 10]]],
+          );
+        }
+      } finally {
+        graph.close();
+      }
+    } finally {
+      await rm(repo, { recursive: true, force: true });
+    }
+  });
+
+  it('a property read through a type built from Record keys reaches each literal member typed by them', async () => {
+    const repo = await mkdtemp(join(tmpdir(), 'ei-mapped-'));
+    try {
+      await mkdir(join(repo, 'src'));
+      await writeFile(
+        join(repo, 'tsconfig.json'),
+        '{"compilerOptions":{"strict":true,"types":[]},"include":["src"]}',
+      );
+      await writeFile(
+        join(repo, 'src/shape.ts'),
+        [
+          "type Keys = 'alpha' | 'beta';",
+          'export type Shape = Record<Keys, { size: number }>;',
+          'export const BASE: Shape = { alpha: { size: 1 }, beta: { size: 2 } };',
+          '',
+        ].join('\n'),
+      );
+      await writeFile(
+        join(repo, 'src/screen.ts'),
+        [
+          "import type { Shape } from './shape';",
+          'declare function create<T>(styles: T & Partial<Shape>): Readonly<T & Partial<Shape>>;',
+          'export function screen() {',
+          '  const styles = create({ alpha: { size: 3 }, beta: { size: 4 } });',
+          '  return styles.alpha;',
+          '}',
+          'export function direct(shape: Shape) {',
+          '  return shape.beta;',
+          '}',
+          '',
+        ].join('\n'),
+      );
+      const cache = join(repo, '.cache');
+      await new Indexer(ts, repo, cache).index({
+        impact: defaultConfig({ include: ['src/**'] }).impact,
+      });
+      const db = openPublished(cache);
+      assert.ok(db);
+      try {
+        assert.deepEqual(differential(ts, repo, db, { size: 0 }).misses, []);
+      } finally {
+        db.close();
+      }
+      const graph = Graph.open(cache);
+      assert.ok(graph);
+      try {
+        const users = (key: string): (string | number[])[][] =>
+          (graph.incoming(key, 1)[0] ?? []).map((node) => [node.symbol, node.via, node.lines]);
+        // `styles.alpha` has a declaration (the call's literal) whose roots include the Record key.
+        assert.deepEqual(users('src/shape.ts#BASE.alpha'), [
+          ['src/screen.ts#screen', 'REFERENCES', [5]],
+        ]);
+        // `shape.beta` is the Record key itself, with no declaration: no use of BASE.beta.
+        assert.deepEqual(users('src/shape.ts#BASE.beta'), []);
+      } finally {
+        graph.close();
+      }
+    } finally {
+      await rm(repo, { recursive: true, force: true });
     }
   });
 });
