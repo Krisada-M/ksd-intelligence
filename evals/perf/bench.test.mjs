@@ -75,7 +75,10 @@ it('runs every case and oracle end to end on the small forms fixture, leaving no
       assert.equal(oracle.misses, 0, oracle.mode);
       assert.equal(oracle.templateEqual, true, oracle.mode);
     }
-    assert.ok(forms.profiles.every((profile) => profile.bucketsS !== null));
+    // An idle parent profile has no compiler time; the build itself must be what was profiled.
+    const cold = forms.profiles.find((profile) => profile.case === 'cold');
+    assert.ok(cold.bucketsS.compiler > 0, JSON.stringify(cold.bucketsS));
+    assert.ok(cold.bucketsS.compiler > (cold.bucketsS.node ?? 0), JSON.stringify(cold.bucketsS));
     for (const file of readdirSync(out)) {
       const text = readFileSync(join(out, file), 'utf8');
       assert.equal(text.includes(tmpdir()), false, file);

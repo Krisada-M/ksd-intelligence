@@ -21,7 +21,7 @@ import {
   scrub,
   setupCorpus,
 } from './bench.mjs';
-import { engineRoot, hostLoad, pinEnvironment, summary, writeEvidence } from './env.mjs';
+import { engineRoot, hostLoad, pinEnvironment, pinGit, summary, writeEvidence } from './env.mjs';
 
 const KINDS = { engine: 'engine', 'work-sure': 'git', 'corpus-b': 'git', forms: 'generated' };
 
@@ -101,6 +101,9 @@ export async function main(argv = process.argv.slice(2)) {
   const home = join(scratch, 'home');
   // Evidence replaces these roots with `<root>`; the account home last, as the broadest.
   const scrubRoots = { scratch, engine: engineRoot.replace(/\/$/, ''), home: userInfo().homedir };
+  // Pinned before anything is written: evidence goes under docs/, which would mark the tree dirty,
+  // and the corpus copies are removed once measured.
+  const environment = pinEnvironment({ engine: engineRoot });
   const corpora = [];
   const summaryOut = { started: new Date().toISOString(), corpora: {}, skipped: [] };
   try {
@@ -120,7 +123,8 @@ export async function main(argv = process.argv.slice(2)) {
           return [mode, prepareCorpus(base, spec)];
         }),
       );
-      corpora.push({ name, path: roots.patched });
+      const pinned = pinGit(roots.patched);
+      corpora.push({ name, commit: pinned?.commit ?? null, dirty: pinned?.dirty ?? null });
       const corpus = setupCorpus(home, { name, kind, roots });
       const result = await runCorpus(home, corpus, pin, {
         runs: opts.runs,
@@ -154,7 +158,7 @@ export async function main(argv = process.argv.slice(2)) {
       cleanup(home, corpus);
     }
     summaryOut.finished = new Date().toISOString();
-    summaryOut.environment = pinEnvironment({ engine: engineRoot, corpora });
+    summaryOut.environment = { ...environment, corpora };
     summaryOut.compiler = pin;
     summaryOut.load = hostLoad();
     const file = writeEvidence(opts.out, 'summary', scrub(summaryOut, scrubRoots));

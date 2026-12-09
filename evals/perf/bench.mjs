@@ -24,6 +24,7 @@ import { pathToFileURL } from 'node:url';
 import { engineRoot, hostLoad, provisionRuntime, writeEvidence } from './env.mjs';
 
 const CLI = join(engineRoot, 'dist/adapters/cli/main.js');
+const PROFILE_ENTRY = join(engineRoot, 'evals/perf/profile-index.mjs');
 const HOST_LOCK = '/tmp/ksd-perf-host.lock';
 const { ANALYSIS_COMPILER_SHA, STOCK_COMPILER_SHA } = await import(
   pathToFileURL(join(engineRoot, 'dist/core/indexing/compiler-pin.js')).href
@@ -77,7 +78,7 @@ export function runCli(home, args, options = {}) {
     'flock -w 7200 9',
     't1=$(date +%s%N)',
     'printf \'BENCHLOCKNS=%s\\n\' "$((t1-t0))" >&2',
-    `timeout -k 15 ${timeoutS} /usr/bin/time -f '%e %M' -o ${sh(rssFile)} ${sh(process.execPath)} ${sh(CLI)} ${args.map(sh).join(' ')}`,
+    `timeout -k 15 ${timeoutS} /usr/bin/time -f '%e %M' -o ${sh(rssFile)} ${sh(process.execPath)} ${(options.nodeArgs ?? []).map(sh).join(' ')} ${sh(options.entry ?? CLI)} ${args.map(sh).join(' ')}`,
     'rc=$?',
     `pkill -9 -f ${sh(`${join(engineRoot, 'dist/core/engine/child')}[.]js`)} >/dev/null 2>&1 || true`,
     'exit $rc',
@@ -86,8 +87,8 @@ export function runCli(home, args, options = {}) {
   // A polluted ambient NODE_OPTIONS or EI_DISABLED would change what is measured.
   delete env.NODE_OPTIONS;
   delete env.EI_DISABLED;
-  if (options.profileDir !== undefined) {
-    env.NODE_OPTIONS = `--cpu-prof --cpu-prof-dir=${options.profileDir}`;
+  if (options.nodeArgs !== undefined && options.entry === undefined) {
+    throw new Error('nodeArgs belong to a custom entry; the CLI runs unprofiled');
   }
   const started = performance.now();
   const res = spawnSync('bash', ['-c', script], {
@@ -666,11 +667,13 @@ export function runProfile(home, corpus, caseName, options = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'ei-perf-prof-'));
   let outcome;
   try {
-    const args =
-      caseName === 'cold'
-        ? ['index', '--full', '--root', copy.root, '--json']
-        : ['index', '--root', copy.root, '--json'];
-    const run = runCli(home, args, { profileDir: dir, timeoutS: options.timeoutS ?? 3600 });
+    const compiler = analysisCompilerPath(home, options.pin);
+    const args = [home, copy.root, compiler, ...(caseName === 'cold' ? ['--full'] : [])];
+    const run = runCli(home, args, {
+      entry: PROFILE_ENTRY,
+      nodeArgs: ['--cpu-prof', `--cpu-prof-dir=${dir}`],
+      timeoutS: options.timeoutS ?? 3600,
+    });
     const profile = pickChildProfile(dir);
     outcome = {
       case: caseName,
@@ -681,6 +684,9 @@ export function runProfile(home, corpus, caseName, options = {}) {
       resolvedFiles: run.json?.resolvedFiles ?? null,
       profile: profile === null ? null : analyzeProfile(profile),
     };
+    if (outcome.exit !== 0 || outcome.profile === null) {
+      throw new Error(`profile run failed (${caseName}): ${run.stderr.slice(-300)}`);
+    }
   } finally {
     edit?.revert();
     rmSync(dir, { recursive: true, force: true });
@@ -809,8 +815,8 @@ export async function runCorpus(
     writeEvidence(outDir, `${corpus.name}-oracles`, scrub(oracles, roots));
   }
   const profiles = [
-    runProfile(home, corpus, 'cold', { timeoutS }),
-    runProfile(home, corpus, 'signature', { timeoutS }),
+    runProfile(home, corpus, 'cold', { timeoutS, pin }),
+    runProfile(home, corpus, 'signature', { timeoutS, pin }),
   ];
   writeEvidence(
     outDir,
