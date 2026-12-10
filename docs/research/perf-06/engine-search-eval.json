@@ -1,0 +1,1033 @@
+{
+  "kind": "perf-06-search-eval",
+  "date": "2026-12-09T16:46:42.499Z",
+  "corpus": {
+    "name": "engine",
+    "commit": "ef574b6793f88a0affe4316d87a11dd0440dc416",
+    "dirty": true,
+    "nodeModules": "symlinked",
+    "probeFile": "src/core/kernel/glob.ts"
+  },
+  "environment": {
+    "engine": {
+      "commit": "58fba26e57559acd1d603a2de2c55ae1feea7902",
+      "branch": "perf-06-search-eval",
+      "dirty": false
+    },
+    "node": "v24.21.0",
+    "platform": {
+      "os": "linux",
+      "arch": "x64",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "cpu": "AMD Ryzen 7 8700F 8-Core Processor",
+      "logicalCpus": 12,
+      "memoryBytes": 16771719168
+    },
+    "corpora": [
+      {
+        "name": "engine",
+        "commit": "ef574b6793f88a0affe4316d87a11dd0440dc416",
+        "dirty": true
+      }
+    ]
+  },
+  "hostLoad": [
+    2.26,
+    1.44,
+    0.97
+  ],
+  "limit": 20,
+  "warmIterations": 3,
+  "commands": [
+    "node evals/search-eval.mjs --corpora <names> --corpus-b-source <path> --out <dir>, wrapped in the shared timing lock (docs/briefs/PERF-README.md)",
+    "HOME=<private home> node dist/adapters/cli/main.js init --root <corpus copy> --json",
+    "HOME=<private home> node dist/adapters/cli/main.js search <query> --limit 20 --json --root <corpus copy>"
+  ],
+  "cases": [
+    {
+      "id": "engine-exact-01",
+      "label": "exact",
+      "split": "dev",
+      "query": "deriveVerdict",
+      "expected": [
+        {
+          "key": "src/core/kernel/verdict.ts#deriveVerdict",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 36,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 106.291913,
+      "warmInProcessMs": [
+        15.287537000000157,
+        11.495146000001114,
+        11.521827000000485
+      ]
+    },
+    {
+      "id": "engine-exact-02",
+      "label": "exact",
+      "split": "dev",
+      "query": "acquireBuildLock",
+      "expected": [
+        {
+          "key": "src/core/engine/lock.ts#acquireBuildLock",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 161,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 109.476706,
+      "warmInProcessMs": [
+        12.310116000000562,
+        13.033819000000221,
+        11.96733000000313
+      ]
+    },
+    {
+      "id": "engine-exact-03",
+      "label": "exact",
+      "split": "holdout",
+      "query": "parseProjectConfig",
+      "expected": [
+        {
+          "key": "src/core/kernel/config.ts#parseProjectConfig",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 202,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 128.513783,
+      "warmInProcessMs": [
+        11.082425000000512,
+        11.612794000000576,
+        12.220841999998811
+      ]
+    },
+    {
+      "id": "engine-exact-04",
+      "label": "exact",
+      "split": "dev",
+      "query": "matchGlob",
+      "expected": [
+        {
+          "key": "src/core/kernel/glob.ts#matchGlob",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 33,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 106.924278,
+      "warmInProcessMs": [
+        10.034464000000298,
+        10.673843000000488,
+        9.870245999998588
+      ]
+    },
+    {
+      "id": "engine-exact-05",
+      "label": "exact",
+      "split": "dev",
+      "query": "routeTask",
+      "expected": [
+        {
+          "key": "src/workflow/router.ts#routeTask",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 40,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 104.455903,
+      "warmInProcessMs": [
+        9.946593000000576,
+        10.247165000000678,
+        9.435152000001835
+      ]
+    },
+    {
+      "id": "engine-exact-06",
+      "label": "exact",
+      "split": "holdout",
+      "query": "filesReferencingNames",
+      "expected": [
+        {
+          "key": "src/storage/records.ts#filesReferencingNames",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 135,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 111.651101,
+      "warmInProcessMs": [
+        13.598182000001543,
+        11.141851000000315,
+        12.42630999999892
+      ]
+    },
+    {
+      "id": "engine-behavioral-01",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "record a tool call in the audit log",
+      "expected": [
+        {
+          "key": "src/core/audit/log.ts#recordAudit",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 678,
+      "firstExpectedRank": 0,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 114.07981,
+      "warmInProcessMs": [
+        15.709596000000602,
+        16.03204099999857,
+        14.294660999999905
+      ]
+    },
+    {
+      "id": "engine-behavioral-02",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "acquire the build lock",
+      "expected": [
+        {
+          "key": "src/core/engine/lock.ts#acquireBuildLock",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 394,
+      "firstExpectedRank": 6,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.16666666666666666,
+      "ndcgAt8": 0.3562071871080222,
+      "ndcgAt20": 0.3562071871080222,
+      "coldProcessMs": 117.867743,
+      "warmInProcessMs": [
+        13.940817999999126,
+        12.794583999999304,
+        12.635786999999254
+      ]
+    },
+    {
+      "id": "engine-behavioral-03",
+      "label": "behavioral",
+      "split": "holdout",
+      "query": "split identifier into words",
+      "expected": [
+        {
+          "key": "src/core/search/segments.ts#splitIdentifier",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 29,
+      "firstExpectedRank": 2,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.5,
+      "ndcgAt8": 0.6309297535714574,
+      "ndcgAt20": 0.6309297535714574,
+      "coldProcessMs": 111.679337,
+      "warmInProcessMs": [
+        10.954086000001553,
+        10.35866199999873,
+        10.542989000001398
+      ]
+    },
+    {
+      "id": "engine-behavioral-04",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "decide verdict from completeness and factors",
+      "expected": [
+        {
+          "key": "src/core/kernel/verdict.ts#deriveVerdict",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 227,
+      "firstExpectedRank": 0,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 109.918413,
+      "warmInProcessMs": [
+        12.712064999999711,
+        12.30815000000075,
+        14.37051000000065
+      ]
+    },
+    {
+      "id": "engine-behavioral-05",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "match a path against a glob",
+      "expected": [
+        {
+          "key": "src/core/kernel/glob.ts#matchGlob",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 372,
+      "firstExpectedRank": 0,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 109.258254,
+      "warmInProcessMs": [
+        13.582822000000306,
+        12.339652999999089,
+        12.774685999997018
+      ]
+    },
+    {
+      "id": "engine-behavioral-06",
+      "label": "behavioral",
+      "split": "holdout",
+      "query": "parse the project config file",
+      "expected": [
+        {
+          "key": "src/core/kernel/config.ts#parseProjectConfig",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 674,
+      "firstExpectedRank": 0,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 111.100143,
+      "warmInProcessMs": [
+        14.148850000001403,
+        15.416056999998546,
+        14.446908000001713
+      ]
+    },
+    {
+      "id": "engine-behavioral-07",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "probe files for drift",
+      "expected": [
+        {
+          "key": "src/core/workspace/probe.ts#probe",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 217,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 108.534139,
+      "warmInProcessMs": [
+        12.997458000001643,
+        12.248856000001979,
+        11.853491000001668
+      ]
+    },
+    {
+      "id": "engine-behavioral-08",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "find files that reference a name",
+      "expected": [
+        {
+          "key": "src/storage/records.ts#filesReferencingNames",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 411,
+      "firstExpectedRank": 0,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 111.952667,
+      "warmInProcessMs": [
+        13.021883999997954,
+        13.086851000000024,
+        12.904206999999587
+      ]
+    },
+    {
+      "id": "engine-behavioral-09",
+      "label": "behavioral",
+      "split": "holdout",
+      "query": "check typescript runtime is installed",
+      "expected": [
+        {
+          "key": "src/core/engine/typescript.ts#checkTypescriptRuntime",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 339,
+      "firstExpectedRank": 9,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 1,
+      "mrr": 0.1111111111111111,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0.3010299956639812,
+      "coldProcessMs": 110.014238,
+      "warmInProcessMs": [
+        11.958152999999584,
+        12.591591000000335,
+        12.243475000002945
+      ]
+    },
+    {
+      "id": "engine-behavioral-10",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "sanitize text before storing audit",
+      "expected": [
+        {
+          "key": "src/core/audit/log.ts#sanitizeAuditText",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 217,
+      "firstExpectedRank": 5,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.2,
+      "ndcgAt8": 0.38685280723454163,
+      "ndcgAt20": 0.38685280723454163,
+      "coldProcessMs": 108.117581,
+      "warmInProcessMs": [
+        13.193427999998676,
+        11.896433000001707,
+        11.391523999998753
+      ]
+    },
+    {
+      "id": "engine-behavioral-11",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "quote a search term for full text",
+      "expected": [
+        {
+          "key": "src/core/search/lexical.ts#quoteFtsLiteral",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 466,
+      "firstExpectedRank": 8,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.125,
+      "ndcgAt8": 0.3154648767857287,
+      "ndcgAt20": 0.3154648767857287,
+      "coldProcessMs": 111.188004,
+      "warmInProcessMs": [
+        19.216253999999026,
+        17.402978999998595,
+        15.606084999999439
+      ]
+    },
+    {
+      "id": "engine-behavioral-12",
+      "label": "behavioral",
+      "split": "holdout",
+      "query": "compute extractor stamp hash",
+      "expected": [
+        {
+          "key": "src/core/indexing/stamp.ts#extractorStamp",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 77,
+      "firstExpectedRank": 8,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.125,
+      "ndcgAt8": 0.3154648767857287,
+      "ndcgAt20": 0.3154648767857287,
+      "coldProcessMs": 108.832568,
+      "warmInProcessMs": [
+        11.291680999998789,
+        10.227097999999387,
+        11.307329999999638
+      ]
+    },
+    {
+      "id": "engine-behavioral-13",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "list changed files from git",
+      "expected": [
+        {
+          "key": "src/core/changes/git.ts#collectWorkingTreeChanges",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 272,
+      "firstExpectedRank": 0,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 117.128623,
+      "warmInProcessMs": [
+        12.487850999998045,
+        12.291928999999072,
+        12.861402999998973
+      ]
+    },
+    {
+      "id": "engine-behavioral-14",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "route a task to a skill",
+      "expected": [
+        {
+          "key": "src/workflow/router.ts#routeTask",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 492,
+      "firstExpectedRank": 10,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 1,
+      "mrr": 0.1,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0.2890648263178878,
+      "coldProcessMs": 110.642374,
+      "warmInProcessMs": [
+        14.429864999998244,
+        14.16910999999891,
+        14.06018700000277
+      ]
+    },
+    {
+      "id": "engine-behavioral-15",
+      "label": "behavioral",
+      "split": "holdout",
+      "query": "publish the staged index atomically",
+      "expected": [
+        {
+          "key": "src/storage/sqlite.ts#publishBuild",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 383,
+      "firstExpectedRank": 7,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.14285714285714285,
+      "ndcgAt8": 0.3333333333333333,
+      "ndcgAt20": 0.3333333333333333,
+      "coldProcessMs": 111.011671,
+      "warmInProcessMs": [
+        13.446427999999287,
+        13.508518999999069,
+        12.985153000001446
+      ]
+    },
+    {
+      "id": "engine-behavioral-16",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "verify index structural invariants",
+      "expected": [
+        {
+          "key": "src/core/indexing/verify.ts#verifyIndex",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 299,
+      "firstExpectedRank": 7,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.14285714285714285,
+      "ndcgAt8": 0.3333333333333333,
+      "ndcgAt20": 0.3333333333333333,
+      "coldProcessMs": 106.22977,
+      "warmInProcessMs": [
+        12.26115099999879,
+        13.145804999996471,
+        13.234848000000056
+      ]
+    },
+    {
+      "id": "engine-ambiguous-01",
+      "label": "ambiguous",
+      "split": "dev",
+      "query": "render impact",
+      "expected": [
+        {
+          "key": "src/core/impact/render.ts#renderImpact",
+          "grade": 3
+        },
+        {
+          "key": "src/core/impact/render.ts#renderAnswer",
+          "grade": 2
+        },
+        {
+          "key": "src/core/impact/render.ts#impactDetails",
+          "grade": 2
+        }
+      ],
+      "totalMatches": 426,
+      "firstExpectedRank": 9,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 0.6666666666666666,
+      "mrr": 0.1111111111111111,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0.27434527544624826,
+      "coldProcessMs": 115.022437,
+      "warmInProcessMs": [
+        12.671385999998165,
+        12.694550000000163,
+        12.8015290000003
+      ]
+    },
+    {
+      "id": "engine-ambiguous-02",
+      "label": "ambiguous",
+      "split": "dev",
+      "query": "risk zones",
+      "expected": [
+        {
+          "key": "src/core/kernel/verdict.ts#matchedRiskZones",
+          "grade": 3
+        },
+        {
+          "key": "src/core/kernel/verdict.ts#applyRiskZones",
+          "grade": 2
+        },
+        {
+          "key": "src/core/kernel/config.ts#resolveRiskZones",
+          "grade": 2
+        }
+      ],
+      "totalMatches": 50,
+      "firstExpectedRank": 10,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 1,
+      "mrr": 0.1,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0.36393189270630094,
+      "coldProcessMs": 104.964067,
+      "warmInProcessMs": [
+        9.81827400000111,
+        10.165607000002638,
+        10.409300999999687
+      ]
+    },
+    {
+      "id": "engine-ambiguous-03",
+      "label": "ambiguous",
+      "split": "holdout",
+      "query": "load skill",
+      "expected": [
+        {
+          "key": "src/workflow/loader.ts#loadSkill",
+          "grade": 3
+        },
+        {
+          "key": "src/workflow/loader.ts#loadPackSkill",
+          "grade": 2
+        },
+        {
+          "key": "src/workflow/loader.ts#readSkill",
+          "grade": 2
+        }
+      ],
+      "totalMatches": 220,
+      "firstExpectedRank": 6,
+      "candidateRecall": 1,
+      "recallAt8": 0.6666666666666666,
+      "recallAt20": 0.6666666666666666,
+      "mrr": 0.16666666666666666,
+      "ndcgAt8": 0.3254390148371428,
+      "ndcgAt20": 0.3254390148371428,
+      "coldProcessMs": 113.565201,
+      "warmInProcessMs": [
+        11.189751999998407,
+        11.356026999997994,
+        12.664430999997421
+      ]
+    },
+    {
+      "id": "engine-ambiguous-04",
+      "label": "ambiguous",
+      "split": "dev",
+      "query": "secret redaction",
+      "expected": [
+        {
+          "key": "src/core/audit/log.ts#redactSecrets",
+          "grade": 3
+        },
+        {
+          "key": "src/core/audit/log.ts#isSecretEnvName",
+          "grade": 2
+        }
+      ],
+      "totalMatches": 15,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 0.5,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 0.46927872602275644,
+      "ndcgAt20": 0.672756686171428,
+      "coldProcessMs": 114.638503,
+      "warmInProcessMs": [
+        11.48365399999966,
+        9.996428999998898,
+        10.456602999998722
+      ]
+    },
+    {
+      "id": "engine-ambiguous-05",
+      "label": "ambiguous",
+      "split": "dev",
+      "query": "begin build or update",
+      "expected": [
+        {
+          "key": "src/storage/sqlite.ts#beginBuild",
+          "grade": 3
+        },
+        {
+          "key": "src/storage/sqlite.ts#beginUpdate",
+          "grade": 2
+        }
+      ],
+      "totalMatches": 250,
+      "firstExpectedRank": 7,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.14285714285714285,
+      "ndcgAt8": 0.37848767523198434,
+      "ndcgAt20": 0.37848767523198434,
+      "coldProcessMs": 112.226497,
+      "warmInProcessMs": [
+        12.63304000000062,
+        13.001284999998461,
+        13.302859999999782
+      ]
+    },
+    {
+      "id": "engine-graph-01",
+      "label": "graph",
+      "split": "dev",
+      "query": "what calls deriveVerdict",
+      "expected": [
+        {
+          "key": "src/core/changes/changes.ts#runChanges",
+          "grade": 3
+        },
+        {
+          "key": "src/core/impact/query.ts#ImpactQuery.buildImpactWithMeta",
+          "grade": 3
+        },
+        {
+          "key": "src/core/impact/render.ts#renderFileBlock",
+          "grade": 3
+        },
+        {
+          "key": "src/core/kernel/verdict.ts#applyRiskZones",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 67,
+      "firstExpectedRank": 20,
+      "candidateRecall": 0.25,
+      "recallAt8": 0,
+      "recallAt20": 0.25,
+      "mrr": 0.05,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0.08887792306803072,
+      "coldProcessMs": 108.889708,
+      "warmInProcessMs": [
+        11.719281000001502,
+        11.009543000000122,
+        10.618406000001414
+      ]
+    },
+    {
+      "id": "engine-graph-02",
+      "label": "graph",
+      "split": "dev",
+      "query": "what calls matchGlob",
+      "expected": [
+        {
+          "key": "src/core/engine/status.ts#includeWarningsOf",
+          "grade": 3
+        },
+        {
+          "key": "src/core/impact/query.ts#ImpactQuery.isPublicEntryFile",
+          "grade": 3
+        },
+        {
+          "key": "src/core/kernel/glob.ts#matchAny",
+          "grade": 3
+        },
+        {
+          "key": "src/core/workspace/scan.ts#exclusionOf",
+          "grade": 3
+        },
+        {
+          "key": "src/core/workspace/scan.ts#neverReadOf",
+          "grade": 3
+        },
+        {
+          "key": "src/core/workspace/scan.ts#walkVisible",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 65,
+      "firstExpectedRank": 4,
+      "candidateRecall": 0.3333333333333333,
+      "recallAt8": 0.16666666666666666,
+      "recallAt20": 0.16666666666666666,
+      "mrr": 0.25,
+      "ndcgAt8": 0.13032376591037065,
+      "ndcgAt20": 0.13032376591037065,
+      "coldProcessMs": 112.03727,
+      "warmInProcessMs": [
+        11.450910000003205,
+        11.802792999998928,
+        11.463433000000805
+      ]
+    },
+    {
+      "id": "engine-graph-03",
+      "label": "graph",
+      "split": "holdout",
+      "query": "what does routeTask call",
+      "expected": [
+        {
+          "key": "src/workflow/classify.ts#classifyTask",
+          "grade": 3
+        },
+        {
+          "key": "src/workflow/packs.ts#packForSkillId",
+          "grade": 3
+        },
+        {
+          "key": "src/workflow/router.ts#hasRequirementComplianceSignal",
+          "grade": 3
+        },
+        {
+          "key": "src/workflow/router.ts#invalid",
+          "grade": 3
+        },
+        {
+          "key": "src/workflow/router.ts#primarySkill",
+          "grade": 3
+        },
+        {
+          "key": "src/workflow/types.ts#WorkflowError",
+          "grade": 3
+        },
+        {
+          "key": "src/workflow/types.ts#isOneOf",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 89,
+      "firstExpectedRank": 12,
+      "candidateRecall": 0.2857142857142857,
+      "recallAt8": 0,
+      "recallAt20": 0.14285714285714285,
+      "mrr": 0.08333333333333333,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0.07428207290250748,
+      "coldProcessMs": 111.736657,
+      "warmInProcessMs": [
+        11.958964999997988,
+        12.736560999997891,
+        12.340714999998454
+      ]
+    },
+    {
+      "id": "engine-graph-04",
+      "label": "graph",
+      "split": "dev",
+      "query": "what calls acquireBuildLock",
+      "expected": [
+        {
+          "key": "src/core/engine/build.ts#runLocked",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 190,
+      "firstExpectedRank": 0,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 111.987783,
+      "warmInProcessMs": [
+        11.39614299999812,
+        11.495026000000507,
+        11.785286999998789
+      ]
+    }
+  ],
+  "aggregates": {
+    "overall": {
+      "n": 31,
+      "candidateRecall": 0.9312596006144392,
+      "recallAt8": 0.5268817204301075,
+      "recallAt20": 0.673963133640553,
+      "mrr": 0.33927291346646177,
+      "ndcgAt8": 0.35403597903723866,
+      "ndcgAt20": 0.40548791278735574
+    },
+    "byLabel": {
+      "exact": {
+        "n": 6,
+        "candidateRecall": 1,
+        "recallAt8": 1,
+        "recallAt20": 1,
+        "mrr": 1,
+        "ndcgAt8": 1,
+        "ndcgAt20": 1
+      },
+      "behavioral": {
+        "n": 16,
+        "candidateRecall": 1,
+        "recallAt8": 0.5,
+        "recallAt20": 0.625,
+        "mrr": 0.16334325396825397,
+        "ndcgAt8": 0.22947413550950913,
+        "ndcgAt20": 0.26635506188337593
+      },
+      "ambiguous": {
+        "n": 5,
+        "candidateRecall": 1,
+        "recallAt8": 0.4333333333333333,
+        "recallAt20": 0.8666666666666666,
+        "mrr": 0.30412698412698413,
+        "ndcgAt8": 0.23464108321837673,
+        "ndcgAt20": 0.40299210887862086
+      },
+      "graph": {
+        "n": 4,
+        "candidateRecall": 0.46726190476190477,
+        "recallAt8": 0.041666666666666664,
+        "recallAt20": 0.13988095238095238,
+        "mrr": 0.09583333333333333,
+        "ndcgAt8": 0.03258094147759266,
+        "ndcgAt20": 0.07337094047022721
+      }
+    },
+    "bySplit": {
+      "dev": {
+        "n": 22,
+        "candidateRecall": 0.9356060606060606,
+        "recallAt8": 0.4848484848484848,
+        "recallAt20": 0.6401515151515151,
+        "mrr": 0.33584054834054833,
+        "ndcgAt8": 0.3349976532557608,
+        "ndcgAt20": 0.3904384658779035
+      },
+      "holdout": {
+        "n": 9,
+        "candidateRecall": 0.9206349206349207,
+        "recallAt8": 0.6296296296296297,
+        "recallAt20": 0.7566137566137567,
+        "mrr": 0.34766313932980597,
+        "ndcgAt8": 0.40057410872529586,
+        "ndcgAt20": 0.4422754496771279
+      }
+    }
+  },
+  "latency": {
+    "coldProcess": {
+      "n": 31,
+      "median": 111.100143,
+      "min": 104.455903,
+      "max": 128.513783,
+      "p95": 117.867743
+    },
+    "warmInProcess": {
+      "n": 93,
+      "median": 12.310116000000562,
+      "min": 9.435152000001835,
+      "max": 19.216253999999026,
+      "p95": 15.606084999999439
+    }
+  },
+  "determinism": {
+    "repeatedRunsIdentical": true,
+    "coldVsIncrementalIdentical": true,
+    "repeatFirstDiff": null,
+    "coldVsIncrementalFirstDiff": null
+  }
+}

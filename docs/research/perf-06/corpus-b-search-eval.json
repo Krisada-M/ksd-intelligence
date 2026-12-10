@@ -1,0 +1,549 @@
+{
+  "kind": "perf-06-search-eval",
+  "date": "2026-12-09T16:46:55.451Z",
+  "corpus": {
+    "name": "corpus-b",
+    "commit": "402a798e6bff3451d4b286d5e263f89480b524e4",
+    "dirty": true,
+    "nodeModules": "absent",
+    "probeFile": "src/lib/utils/format.ts"
+  },
+  "environment": {
+    "engine": {
+      "commit": "58fba26e57559acd1d603a2de2c55ae1feea7902",
+      "branch": "perf-06-search-eval",
+      "dirty": true
+    },
+    "node": "v24.21.0",
+    "platform": {
+      "os": "linux",
+      "arch": "x64",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "cpu": "AMD Ryzen 7 8700F 8-Core Processor",
+      "logicalCpus": 12,
+      "memoryBytes": 16771719168
+    },
+    "corpora": [
+      {
+        "name": "corpus-b",
+        "commit": "402a798e6bff3451d4b286d5e263f89480b524e4",
+        "dirty": true
+      }
+    ]
+  },
+  "hostLoad": [
+    2.3,
+    1.47,
+    0.98
+  ],
+  "limit": 20,
+  "warmIterations": 3,
+  "commands": [
+    "node evals/search-eval.mjs --corpora <names> --corpus-b-source <path> --out <dir>, wrapped in the shared timing lock (docs/briefs/PERF-README.md)",
+    "HOME=<private home> node dist/adapters/cli/main.js init --root <corpus copy> --json",
+    "HOME=<private home> node dist/adapters/cli/main.js search <query> --limit 20 --json --root <corpus copy>"
+  ],
+  "cases": [
+    {
+      "id": "corpus-b-exact-01",
+      "label": "exact",
+      "split": "dev",
+      "query": "generateSlug",
+      "expected": [
+        {
+          "key": "src/lib/utils/slug.ts#generateSlug",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 16,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 107.342422,
+      "warmInProcessMs": [
+        8.273569999997562,
+        7.982595000001311,
+        7.368433999996341
+      ]
+    },
+    {
+      "id": "corpus-b-exact-02",
+      "label": "exact",
+      "split": "dev",
+      "query": "parsePagination",
+      "expected": [
+        {
+          "key": "src/lib/utils/pagination.ts#parsePagination",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 3,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 104.0094,
+      "warmInProcessMs": [
+        8.345829000005324,
+        7.210117000002356,
+        7.812541999999667
+      ]
+    },
+    {
+      "id": "corpus-b-exact-03",
+      "label": "exact",
+      "split": "holdout",
+      "query": "syncPendingMutations",
+      "expected": [
+        {
+          "key": "src/lib/offline/sync.ts#syncPendingMutations",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 14,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 104.619834,
+      "warmInProcessMs": [
+        7.558345999997982,
+        7.618539000002784,
+        7.45430099999794
+      ]
+    },
+    {
+      "id": "corpus-b-exact-04",
+      "label": "exact",
+      "split": "dev",
+      "query": "insertWithUniqueSlug",
+      "expected": [
+        {
+          "key": "src/lib/utils/slug.ts#insertWithUniqueSlug",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 20,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 106.746156,
+      "warmInProcessMs": [
+        8.088801000005333,
+        7.936445999999705,
+        8.397919999995793
+      ]
+    },
+    {
+      "id": "corpus-b-behavioral-01",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "format a relative date",
+      "expected": [
+        {
+          "key": "src/lib/utils/format.ts#formatRelativeDate",
+          "grade": 3
+        },
+        {
+          "key": "src/lib/utils/format.ts#formatRelativeTime",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 38,
+      "firstExpectedRank": 1,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 1,
+      "ndcgAt8": 1,
+      "ndcgAt20": 1,
+      "coldProcessMs": 107.093839,
+      "warmInProcessMs": [
+        9.138827000002493,
+        8.788184999997611,
+        8.456314999995811
+      ]
+    },
+    {
+      "id": "corpus-b-behavioral-02",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "rotate an agent key",
+      "expected": [
+        {
+          "key": "src/lib/services/agent-keys.ts#rotateAgentKey",
+          "grade": 3
+        },
+        {
+          "key": "cli/src/lib/agent-keys.ts#rotateAgentKey",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 146,
+      "firstExpectedRank": 4,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.25,
+      "ndcgAt8": 0.5012658353418872,
+      "ndcgAt20": 0.5012658353418872,
+      "coldProcessMs": 111.614814,
+      "warmInProcessMs": [
+        8.237890999997035,
+        8.737387000001036,
+        8.396297000006598
+      ]
+    },
+    {
+      "id": "corpus-b-behavioral-03",
+      "label": "behavioral",
+      "split": "holdout",
+      "query": "queue offline mutation",
+      "expected": [
+        {
+          "key": "src/lib/offline/mutation-queue.ts#addMutation",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 20,
+      "firstExpectedRank": 10,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 1,
+      "mrr": 0.1,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0.2890648263178878,
+      "coldProcessMs": 105.756036,
+      "warmInProcessMs": [
+        7.531630999998015,
+        8.862920999999915,
+        8.468628000002354
+      ]
+    },
+    {
+      "id": "corpus-b-behavioral-04",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "run database migrations",
+      "expected": [
+        {
+          "key": "cli/src/lib/migrate.ts#runMigrations",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 160,
+      "firstExpectedRank": 2,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.5,
+      "ndcgAt8": 0.6309297535714574,
+      "ndcgAt20": 0.6309297535714574,
+      "coldProcessMs": 113.499948,
+      "warmInProcessMs": [
+        8.79181399999652,
+        8.781012999999803,
+        9.022871000001032
+      ]
+    },
+    {
+      "id": "corpus-b-behavioral-05",
+      "label": "behavioral",
+      "split": "dev",
+      "query": "count pending offline mutations",
+      "expected": [
+        {
+          "key": "src/lib/offline/mutation-queue.ts#getMutationCount",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 24,
+      "firstExpectedRank": 4,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.25,
+      "ndcgAt8": 0.4306765580733931,
+      "ndcgAt20": 0.4306765580733931,
+      "coldProcessMs": 98.714434,
+      "warmInProcessMs": [
+        8.236297000003105,
+        8.77310800000123,
+        8.94409799999994
+      ]
+    },
+    {
+      "id": "corpus-b-behavioral-06",
+      "label": "behavioral",
+      "split": "holdout",
+      "query": "write config file atomically",
+      "expected": [
+        {
+          "key": "cli/src/lib/claude-code.ts#atomicWriteJson",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 20,
+      "firstExpectedRank": 4,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.25,
+      "ndcgAt8": 0.4306765580733931,
+      "ndcgAt20": 0.4306765580733931,
+      "coldProcessMs": 104.123962,
+      "warmInProcessMs": [
+        8.888782000001811,
+        7.441246000002138,
+        8.10054400000081
+      ]
+    },
+    {
+      "id": "corpus-b-ambiguous-01",
+      "label": "ambiguous",
+      "split": "dev",
+      "query": "hash secret",
+      "expected": [
+        {
+          "key": "src/lib/services/agent-keys.ts#hashSecret",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 14,
+      "firstExpectedRank": 2,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.5,
+      "ndcgAt8": 0.6309297535714574,
+      "ndcgAt20": 0.6309297535714574,
+      "coldProcessMs": 105.853517,
+      "warmInProcessMs": [
+        8.15132199999789,
+        8.058050999999978,
+        8.063010999998369
+      ]
+    },
+    {
+      "id": "corpus-b-ambiguous-02",
+      "label": "ambiguous",
+      "split": "dev",
+      "query": "a2a status",
+      "expected": [
+        {
+          "key": "src/lib/types/a2a-status-map.ts#toA2AStatus",
+          "grade": 3
+        },
+        {
+          "key": "src/lib/types/a2a-status-map.ts#fromA2AStatus",
+          "grade": 2
+        }
+      ],
+      "totalMatches": 84,
+      "firstExpectedRank": 9,
+      "candidateRecall": 1,
+      "recallAt8": 0,
+      "recallAt20": 1,
+      "mrr": 0.1111111111111111,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0.34755243272219133,
+      "coldProcessMs": 103.278233,
+      "warmInProcessMs": [
+        7.723441999994975,
+        8.31039900000178,
+        8.117767000003369
+      ]
+    },
+    {
+      "id": "corpus-b-ambiguous-03",
+      "label": "ambiguous",
+      "split": "holdout",
+      "query": "list agent keys",
+      "expected": [
+        {
+          "key": "src/lib/services/agent-keys.ts#listAgentKeys",
+          "grade": 3
+        },
+        {
+          "key": "cli/src/lib/agent-keys.ts#listAgentKeys",
+          "grade": 2
+        }
+      ],
+      "totalMatches": 112,
+      "firstExpectedRank": 2,
+      "candidateRecall": 1,
+      "recallAt8": 1,
+      "recallAt20": 1,
+      "mrr": 0.5,
+      "ndcgAt8": 0.6787622294601761,
+      "ndcgAt20": 0.6787622294601761,
+      "coldProcessMs": 102.106912,
+      "warmInProcessMs": [
+        8.556869000000006,
+        8.046749000001,
+        9.960570000002917
+      ]
+    },
+    {
+      "id": "corpus-b-graph-01",
+      "label": "graph",
+      "split": "dev",
+      "query": "what calls formatRelativeDate",
+      "expected": [
+        {
+          "key": "src/components/task-table.tsx#TaskTable",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 19,
+      "firstExpectedRank": 0,
+      "candidateRecall": 0,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 96.765713,
+      "warmInProcessMs": [
+        9.151030000000901,
+        7.427489000001515,
+        8.163074999996752
+      ]
+    },
+    {
+      "id": "corpus-b-graph-02",
+      "label": "graph",
+      "split": "dev",
+      "query": "what calls generateSlug",
+      "expected": [
+        {
+          "key": "src/lib/services/departments.ts#createDepartment",
+          "grade": 3
+        },
+        {
+          "key": "src/lib/services/projects.ts#createProject",
+          "grade": 3
+        }
+      ],
+      "totalMatches": 19,
+      "firstExpectedRank": 0,
+      "candidateRecall": 0,
+      "recallAt8": 0,
+      "recallAt20": 0,
+      "mrr": 0,
+      "ndcgAt8": 0,
+      "ndcgAt20": 0,
+      "coldProcessMs": 104.154375,
+      "warmInProcessMs": [
+        7.9640199999994365,
+        8.024647999998706,
+        9.173573000000033
+      ]
+    }
+  ],
+  "aggregates": {
+    "overall": {
+      "n": 15,
+      "candidateRecall": 0.8666666666666667,
+      "recallAt8": 0.7333333333333333,
+      "recallAt20": 0.8666666666666667,
+      "mrr": 0.49740740740740735,
+      "ndcgAt8": 0.5535493792061177,
+      "ndcgAt20": 0.5959905298087895
+    },
+    "byLabel": {
+      "exact": {
+        "n": 4,
+        "candidateRecall": 1,
+        "recallAt8": 1,
+        "recallAt20": 1,
+        "mrr": 1,
+        "ndcgAt8": 1,
+        "ndcgAt20": 1
+      },
+      "behavioral": {
+        "n": 6,
+        "candidateRecall": 1,
+        "recallAt8": 0.8333333333333334,
+        "recallAt20": 1,
+        "mrr": 0.39166666666666666,
+        "ndcgAt8": 0.49892478417668845,
+        "ndcgAt20": 0.5471022552296697
+      },
+      "ambiguous": {
+        "n": 3,
+        "candidateRecall": 1,
+        "recallAt8": 0.6666666666666666,
+        "recallAt20": 1,
+        "mrr": 0.3703703703703704,
+        "ndcgAt8": 0.43656399434387777,
+        "ndcgAt20": 0.552414805251275
+      },
+      "graph": {
+        "n": 2,
+        "candidateRecall": 0,
+        "recallAt8": 0,
+        "recallAt20": 0,
+        "mrr": 0,
+        "ndcgAt8": 0,
+        "ndcgAt20": 0
+      }
+    },
+    "bySplit": {
+      "dev": {
+        "n": 11,
+        "candidateRecall": 0.8181818181818182,
+        "recallAt8": 0.7272727272727273,
+        "recallAt20": 0.8181818181818182,
+        "mrr": 0.51010101010101,
+        "ndcgAt8": 0.5630729000507451,
+        "ndcgAt20": 0.5946685757527624
+      },
+      "holdout": {
+        "n": 4,
+        "candidateRecall": 1,
+        "recallAt8": 0.75,
+        "recallAt20": 1,
+        "mrr": 0.4625,
+        "ndcgAt8": 0.5273596968833922,
+        "ndcgAt20": 0.5996259034628643
+      }
+    }
+  },
+  "latency": {
+    "coldProcess": {
+      "n": 15,
+      "median": 104.619834,
+      "min": 96.765713,
+      "max": 113.499948,
+      "p95": 113.499948
+    },
+    "warmInProcess": {
+      "n": 45,
+      "median": 8.236297000003105,
+      "min": 7.210117000002356,
+      "max": 9.960570000002917,
+      "p95": 9.151030000000901
+    }
+  },
+  "determinism": {
+    "repeatedRunsIdentical": true,
+    "coldVsIncrementalIdentical": true,
+    "repeatFirstDiff": null,
+    "coldVsIncrementalFirstDiff": null
+  }
+}
