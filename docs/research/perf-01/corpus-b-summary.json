@@ -1,0 +1,787 @@
+{
+  "kind": "perf-01-corpus",
+  "started": "2026-12-10T05:49:05.780Z",
+  "finished": "2026-12-10T06:12:26.315Z",
+  "environment": {
+    "engine": {
+      "commit": "fada2d874f5fce44d64b5384c3d4ab7973be60f6",
+      "branch": "perf-01-benchmark",
+      "dirty": false
+    },
+    "node": "v24.21.0",
+    "platform": {
+      "os": "linux",
+      "arch": "x64",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "cpu": "AMD Ryzen 7 8700F 8-Core Processor",
+      "logicalCpus": 12,
+      "memoryBytes": 16771723264
+    },
+    "corpora": [
+      {
+        "name": "corpus-b",
+        "commit": "402a798e6bff3451d4b286d5e263f89480b524e4",
+        "dirty": false
+      }
+    ]
+  },
+  "compiler": {
+    "version": "5.9.3",
+    "stockSha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "analysisCompiler": "typescript-5.9.3-ksd.1.cjs",
+    "analysisSha256": "2cd57993b376332e4e7a24bb657e0d9003a1f0a5f7e6248a3da4a132b1106bf8",
+    "setupCheckExit": 0
+  },
+  "load": [
+    1.92,
+    2.08,
+    1.82
+  ],
+  "corpus": {
+    "census": {
+      "scanned": 317,
+      "indexable": 113,
+      "orphan": 0,
+      "unindexed": 204
+    },
+    "target": {
+      "symbol": "cli/src/lib/config.ts#loadConfig"
+    },
+    "table": [
+      {
+        "case": "cold",
+        "mode": "patched",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 2.55,
+          "min": 2.52,
+          "max": 2.59,
+          "p95": 2.59
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 390.328125,
+          "min": 387.9296875,
+          "max": 390.53125,
+          "p95": 390.53125
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 1346,
+          "min": 1332,
+          "max": 1397,
+          "p95": 1397
+        },
+        "action": "cold",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 113,
+          "min": 113,
+          "max": 113,
+          "p95": 113
+        },
+        "reResolvedFiles": null,
+        "problems": 0
+      },
+      {
+        "case": "cold",
+        "mode": "stock",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 2.63,
+          "min": 2.59,
+          "max": 2.76,
+          "p95": 2.76
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 400.4453125,
+          "min": 398.30078125,
+          "max": 401.63671875,
+          "p95": 401.63671875
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 1425,
+          "min": 1384,
+          "max": 1491,
+          "p95": 1491
+        },
+        "action": "cold",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 113,
+          "min": 113,
+          "max": 113,
+          "p95": 113
+        },
+        "reResolvedFiles": null,
+        "problems": 0
+      },
+      {
+        "case": "nodrift",
+        "mode": "patched",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 0.11,
+          "min": 0.11,
+          "max": 0.11,
+          "p95": 0.11
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 71.9609375,
+          "min": 71.49609375,
+          "max": 72.1640625,
+          "p95": 72.1640625
+        },
+        "resolveMs": null,
+        "action": "result",
+        "resolvedFiles": null,
+        "reResolvedFiles": null,
+        "problems": 0
+      },
+      {
+        "case": "nodrift",
+        "mode": "stock",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 0.11,
+          "min": 0.1,
+          "max": 0.14,
+          "p95": 0.14
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 71.64453125,
+          "min": 71.37109375,
+          "max": 71.96875,
+          "p95": 71.96875
+        },
+        "resolveMs": null,
+        "action": "result",
+        "resolvedFiles": null,
+        "reResolvedFiles": null,
+        "problems": 0
+      },
+      {
+        "case": "body",
+        "mode": "patched",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.36,
+          "min": 1.3,
+          "max": 1.57,
+          "p95": 1.57
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 304.27734375,
+          "min": 299.64453125,
+          "max": 329.90625,
+          "p95": 329.90625
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 54,
+          "min": 52,
+          "max": 70,
+          "p95": 70
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "p95": 1
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "problems": 0
+      },
+      {
+        "case": "body",
+        "mode": "stock",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.38,
+          "min": 1.33,
+          "max": 1.48,
+          "p95": 1.48
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 337.6796875,
+          "min": 336.4296875,
+          "max": 340.70703125,
+          "p95": 340.70703125
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 55,
+          "min": 53,
+          "max": 60,
+          "p95": 60
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "p95": 1
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "problems": 0
+      },
+      {
+        "case": "signature",
+        "mode": "patched",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.66,
+          "min": 1.62,
+          "max": 1.73,
+          "p95": 1.73
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 339.12109375,
+          "min": 333.39453125,
+          "max": 341.16015625,
+          "p95": 341.16015625
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 322,
+          "min": 277,
+          "max": 330,
+          "p95": 330
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 7,
+          "min": 7,
+          "max": 7,
+          "p95": 7
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 6,
+          "min": 6,
+          "max": 6,
+          "p95": 6
+        },
+        "problems": 0
+      },
+      {
+        "case": "signature",
+        "mode": "stock",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.64,
+          "min": 1.56,
+          "max": 1.71,
+          "p95": 1.71
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 344.046875,
+          "min": 339.58984375,
+          "max": 345.12890625,
+          "p95": 345.12890625
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 290,
+          "min": 277,
+          "max": 314,
+          "p95": 314
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 7,
+          "min": 7,
+          "max": 7,
+          "p95": 7
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 6,
+          "min": 6,
+          "max": 6,
+          "p95": 6
+        },
+        "problems": 0
+      },
+      {
+        "case": "add",
+        "mode": "patched",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.75,
+          "min": 1.68,
+          "max": 1.81,
+          "p95": 1.81
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 348.76953125,
+          "min": 343.05859375,
+          "max": 362.0390625,
+          "p95": 362.0390625
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 445,
+          "min": 435,
+          "max": 514,
+          "p95": 514
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 11,
+          "min": 11,
+          "max": 11,
+          "p95": 11
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 10,
+          "min": 10,
+          "max": 10,
+          "p95": 10
+        },
+        "problems": 0
+      },
+      {
+        "case": "add",
+        "mode": "stock",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.67,
+          "min": 1.65,
+          "max": 2.05,
+          "p95": 2.05
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 356.62109375,
+          "min": 353.58984375,
+          "max": 366.7109375,
+          "p95": 366.7109375
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 423,
+          "min": 407,
+          "max": 583,
+          "p95": 583
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 11,
+          "min": 11,
+          "max": 11,
+          "p95": 11
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 10,
+          "min": 10,
+          "max": 10,
+          "p95": 10
+        },
+        "problems": 0
+      },
+      {
+        "case": "delete",
+        "mode": "patched",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.81,
+          "min": 1.76,
+          "max": 1.91,
+          "p95": 1.91
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 361.1484375,
+          "min": 357.96875,
+          "max": 365.1640625,
+          "p95": 365.1640625
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 544,
+          "min": 529,
+          "max": 587,
+          "p95": 587
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "p95": 9
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "p95": 9
+        },
+        "problems": 0
+      },
+      {
+        "case": "delete",
+        "mode": "stock",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.75,
+          "min": 1.7,
+          "max": 2.27,
+          "p95": 2.27
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 352.87109375,
+          "min": 351.32421875,
+          "max": 354.6328125,
+          "p95": 354.6328125
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 521,
+          "min": 506,
+          "max": 681,
+          "p95": 681
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "p95": 9
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "p95": 9
+        },
+        "problems": 0
+      },
+      {
+        "case": "rename",
+        "mode": "patched",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.67,
+          "min": 1.64,
+          "max": 1.73,
+          "p95": 1.73
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 345.84765625,
+          "min": 343.3125,
+          "max": 355.4140625,
+          "p95": 355.4140625
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 403,
+          "min": 392,
+          "max": 418,
+          "p95": 418
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 10,
+          "min": 10,
+          "max": 10,
+          "p95": 10
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "p95": 9
+        },
+        "problems": 0
+      },
+      {
+        "case": "rename",
+        "mode": "stock",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 1.63,
+          "min": 1.57,
+          "max": 1.69,
+          "p95": 1.69
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 353.640625,
+          "min": 351.71875,
+          "max": 355.9609375,
+          "p95": 355.9609375
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 376,
+          "min": 362,
+          "max": 387,
+          "p95": 387
+        },
+        "action": "update",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 10,
+          "min": 10,
+          "max": 10,
+          "p95": 10
+        },
+        "reResolvedFiles": {
+          "n": 5,
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "p95": 9
+        },
+        "problems": 0
+      },
+      {
+        "case": "config",
+        "mode": "patched",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 2.59,
+          "min": 2.55,
+          "max": 2.84,
+          "p95": 2.84
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 391.70703125,
+          "min": 387.3828125,
+          "max": 392.58984375,
+          "p95": 392.58984375
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 1381,
+          "min": 1362,
+          "max": 1578,
+          "p95": 1578
+        },
+        "action": "cold",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 113,
+          "min": 113,
+          "max": 113,
+          "p95": 113
+        },
+        "reResolvedFiles": null,
+        "problems": 0
+      },
+      {
+        "case": "config",
+        "mode": "stock",
+        "runs": 5,
+        "failed": 0,
+        "wallS": {
+          "n": 5,
+          "median": 2.58,
+          "min": 2.52,
+          "max": 2.89,
+          "p95": 2.89
+        },
+        "peakRssMiB": {
+          "n": 5,
+          "median": 399.83984375,
+          "min": 397.6953125,
+          "max": 401.41796875,
+          "p95": 401.41796875
+        },
+        "resolveMs": {
+          "n": 5,
+          "median": 1375,
+          "min": 1302,
+          "max": 1555,
+          "p95": 1555
+        },
+        "action": "cold",
+        "resolvedFiles": {
+          "n": 5,
+          "median": 113,
+          "min": 113,
+          "max": 113,
+          "p95": 113
+        },
+        "reResolvedFiles": null,
+        "problems": 0
+      }
+    ],
+    "oracles": [
+      {
+        "mode": "patched",
+        "deepExit": 0,
+        "differences": 0,
+        "differentialExit": 0,
+        "references": 775,
+        "covered": 775,
+        "misses": 0,
+        "templateEqual": true
+      },
+      {
+        "mode": "stock",
+        "deepExit": 0,
+        "differences": 0,
+        "differentialExit": 0,
+        "references": 775,
+        "covered": 775,
+        "misses": 0,
+        "templateEqual": true
+      }
+    ],
+    "profiles": [
+      {
+        "case": "cold",
+        "wallS": 2.9193965429998934,
+        "phases": {
+          "scan": 99,
+          "program": 761,
+          "extract": 19,
+          "resolve": 1534,
+          "verify": 7,
+          "publish": 5
+        },
+        "bucketsS": {
+          "native": 0.28285799999999994,
+          "node": 0.23970400000000006,
+          "compiler": 1.8698300000000034,
+          "engine": 0.232694,
+          "store": 0.059005999999999996
+        },
+        "compilerTop": [
+          {
+            "fn": "doJSDocScan",
+            "selfS": 0.013078
+          },
+          {
+            "fn": "forEachChildRecursively",
+            "selfS": 0.009918
+          },
+          {
+            "fn": "internIdentifier",
+            "selfS": 0.006614
+          },
+          {
+            "fn": "(anonymous)",
+            "selfS": 0.006602
+          },
+          {
+            "fn": "(anonymous)",
+            "selfS": 0.006459
+          }
+        ]
+      },
+      {
+        "case": "signature",
+        "wallS": 1.7175165270001163,
+        "phases": {
+          "scan": 97,
+          "program": 855,
+          "extract": 6,
+          "resolve": 338,
+          "verify": 8,
+          "publish": 5
+        },
+        "bucketsS": {
+          "native": 0.226597,
+          "node": 0.219174,
+          "compiler": 1.0241130000000012,
+          "store": 0.024633000000000002,
+          "engine": 0.076946
+        },
+        "compilerTop": [
+          {
+            "fn": "forEachChildRecursively",
+            "selfS": 0.011049
+          },
+          {
+            "fn": "scan",
+            "selfS": 0.008879
+          },
+          {
+            "fn": "parseJSDocCommentWorker",
+            "selfS": 0.007735
+          },
+          {
+            "fn": "scan",
+            "selfS": 0.00692
+          },
+          {
+            "fn": "(anonymous)",
+            "selfS": 0.006746
+          }
+        ]
+      }
+    ]
+  }
+}

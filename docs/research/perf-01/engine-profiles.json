@@ -1,0 +1,249 @@
+{
+  "corpus": {
+    "name": "engine",
+    "kind": "engine",
+    "census": {
+      "scanned": 618,
+      "indexable": 140,
+      "orphan": 60,
+      "unindexed": 418
+    },
+    "target": {
+      "probeWord": "config",
+      "symbol": "src/core/kernel/config.ts#defaultConfig",
+      "name": "defaultConfig",
+      "file": "src/core/kernel/config.ts",
+      "kind": "function",
+      "callers": 11,
+      "exported": true
+    },
+    "stock": {
+      "version": "5.9.3",
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "linked": false
+    }
+  },
+  "profiles": [
+    {
+      "case": "cold",
+      "exit": 0,
+      "wallS": 6.6095637469999495,
+      "indexAction": "cold",
+      "phases": {
+        "scan": 136,
+        "program": 1111,
+        "extract": 41,
+        "resolve": 4547,
+        "verify": 24,
+        "publish": 4
+      },
+      "resolvedFiles": 140,
+      "profile": {
+        "samples": 6616,
+        "totalS": 6.124601,
+        "bucketsS": {
+          "native": 0.4225040000000004,
+          "node": 0.23290099999999994,
+          "engine": 0.7582069999999995,
+          "compiler": 4.525979000000011,
+          "other": 0.001132,
+          "store": 0.18387799999999999
+        },
+        "top": [
+          {
+            "fn": "(garbage collector)",
+            "selfS": 0.241018
+          },
+          {
+            "fn": "wrapSafe",
+            "selfS": 0.122986
+          },
+          {
+            "fn": "write",
+            "selfS": 0.107262
+          },
+          {
+            "fn": "idOf",
+            "selfS": 0.030941
+          },
+          {
+            "fn": "parse",
+            "selfS": 0.030025
+          },
+          {
+            "fn": "scanLexically",
+            "selfS": 0.027007
+          },
+          {
+            "fn": "write",
+            "selfS": 0.025732
+          },
+          {
+            "fn": "forEachChildRecursively",
+            "selfS": 0.024862
+          },
+          {
+            "fn": "check",
+            "selfS": 0.022208
+          },
+          {
+            "fn": "(program)",
+            "selfS": 0.019759
+          },
+          {
+            "fn": "close",
+            "selfS": 0.016564
+          },
+          {
+            "fn": "read",
+            "selfS": 0.015454
+          }
+        ],
+        "compilerTop": [
+          {
+            "fn": "forEachChildRecursively",
+            "selfS": 0.024862
+          },
+          {
+            "fn": "(anonymous)",
+            "selfS": 0.008902
+          },
+          {
+            "fn": "forEachChildRecursively",
+            "selfS": 0.007342
+          },
+          {
+            "fn": "scan",
+            "selfS": 0.00577
+          },
+          {
+            "fn": "__export",
+            "selfS": 0.005538
+          },
+          {
+            "fn": "computeLineStarts",
+            "selfS": 0.005325
+          },
+          {
+            "fn": "forEachChildRecursively",
+            "selfS": 0.005287
+          },
+          {
+            "fn": "createParameterDeclaration",
+            "selfS": 0.005151
+          }
+        ]
+      }
+    },
+    {
+      "case": "signature",
+      "exit": 0,
+      "wallS": 6.551332852000021,
+      "indexAction": "update",
+      "phases": {
+        "scan": 155,
+        "program": 1293,
+        "extract": 11,
+        "resolve": 4246,
+        "verify": 30,
+        "publish": 4
+      },
+      "resolvedFiles": 140,
+      "profile": {
+        "samples": 6799,
+        "totalS": 5.999367,
+        "bucketsS": {
+          "native": 0.42343,
+          "node": 0.23649200000000004,
+          "compiler": 4.342465000000001,
+          "engine": 0.7495580000000002,
+          "store": 0.247422
+        },
+        "top": [
+          {
+            "fn": "(garbage collector)",
+            "selfS": 0.209796
+          },
+          {
+            "fn": "wrapSafe",
+            "selfS": 0.126583
+          },
+          {
+            "fn": "write",
+            "selfS": 0.09036
+          },
+          {
+            "fn": "deleteFileRecords",
+            "selfS": 0.057833
+          },
+          {
+            "fn": "idOf",
+            "selfS": 0.040229
+          },
+          {
+            "fn": "parse",
+            "selfS": 0.034466
+          },
+          {
+            "fn": "write",
+            "selfS": 0.030886
+          },
+          {
+            "fn": "check",
+            "selfS": 0.029275
+          },
+          {
+            "fn": "(program)",
+            "selfS": 0.026419
+          },
+          {
+            "fn": "scanLexically",
+            "selfS": 0.024147
+          },
+          {
+            "fn": "close",
+            "selfS": 0.017755
+          },
+          {
+            "fn": "fstat",
+            "selfS": 0.014778
+          }
+        ],
+        "compilerTop": [
+          {
+            "fn": "forEachChildRecursively",
+            "selfS": 0.014438
+          },
+          {
+            "fn": "forEachChildRecursively",
+            "selfS": 0.011199
+          },
+          {
+            "fn": "scan",
+            "selfS": 0.009597
+          },
+          {
+            "fn": "doJSDocScan",
+            "selfS": 0.006666
+          },
+          {
+            "fn": "setParentRecursive",
+            "selfS": 0.005598
+          },
+          {
+            "fn": "__export",
+            "selfS": 0.005524
+          },
+          {
+            "fn": "forEachChild",
+            "selfS": 0.005078
+          },
+          {
+            "fn": "getJSDocCommentsAndTags",
+            "selfS": 0.005017
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4938 @@
+{
+  "corpus": {
+    "name": "corpus-b",
+    "kind": "git",
+    "census": {
+      "scanned": 317,
+      "indexable": 113,
+      "orphan": 0,
+      "unindexed": 204
+    },
+    "target": {
+      "probeWord": "config",
+      "symbol": "cli/src/lib/config.ts#loadConfig",
+      "name": "loadConfig",
+      "file": "cli/src/lib/config.ts",
+      "kind": "function",
+      "callers": 7,
+      "exported": true
+    },
+    "stock": {
+      "version": "5.9.3",
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "linked": true
+    }
+  },
+  "records": [
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:07:51.561Z",
+      "load": [
+        2.8,
+        2.46,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 2.553232088000048,
+      "lockWaitS": 0.005152632,
+      "timeWallS": 2.52,
+      "peakRssKb": 399852,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 670,
+          "extract": 16,
+          "resolve": 1332,
+          "verify": 6,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:07:54.232Z",
+      "load": [
+        2.66,
+        2.43,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 2.6700500459999312,
+      "lockWaitS": 0.005171856,
+      "timeWallS": 2.63,
+      "peakRssKb": 410288,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 671,
+          "extract": 17,
+          "resolve": 1453,
+          "verify": 6,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:07:56.885Z",
+      "load": [
+        2.52,
+        2.41,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 2.6523641480000224,
+      "lockWaitS": 0.004542649,
+      "timeWallS": 2.62,
+      "peakRssKb": 408128,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 97,
+          "program": 691,
+          "extract": 16,
+          "resolve": 1413,
+          "verify": 6,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:07:59.486Z",
+      "load": [
+        2.52,
+        2.41,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 2.599390684999991,
+      "lockWaitS": 0.00544936,
+      "timeWallS": 2.56,
+      "peakRssKb": 399236,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 102,
+          "program": 664,
+          "extract": 19,
+          "resolve": 1336,
+          "verify": 6,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:02.073Z",
+      "load": [
+        2.4,
+        2.39,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.5865957579999233,
+      "lockWaitS": 0.005334689,
+      "timeWallS": 2.55,
+      "peakRssKb": 399904,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 95,
+          "program": 647,
+          "extract": 17,
+          "resolve": 1382,
+          "verify": 7,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:04.869Z",
+      "load": [
+        2.4,
+        2.39,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.795157639000099,
+      "lockWaitS": 0.006003935,
+      "timeWallS": 2.76,
+      "peakRssKb": 410056,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 90,
+          "program": 727,
+          "extract": 17,
+          "resolve": 1491,
+          "verify": 8,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:07.566Z",
+      "load": [
+        2.37,
+        2.38,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.6963262229999527,
+      "lockWaitS": 0.006000942,
+      "timeWallS": 2.66,
+      "peakRssKb": 411276,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 697,
+          "extract": 27,
+          "resolve": 1425,
+          "verify": 9,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:10.202Z",
+      "load": [
+        2.37,
+        2.38,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.635068296000129,
+      "lockWaitS": 0.006192315,
+      "timeWallS": 2.59,
+      "peakRssKb": 399696,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 668,
+          "extract": 16,
+          "resolve": 1397,
+          "verify": 7,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:12.768Z",
+      "load": [
+        2.34,
+        2.37,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.5643617970000485,
+      "lockWaitS": 0.005072923,
+      "timeWallS": 2.53,
+      "peakRssKb": 397240,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 94,
+          "program": 648,
+          "extract": 20,
+          "resolve": 1346,
+          "verify": 7,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "cold",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:15.393Z",
+      "load": [
+        2.34,
+        2.37,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.624496616000077,
+      "lockWaitS": 0.005498525,
+      "timeWallS": 2.59,
+      "peakRssKb": 407860,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 677,
+          "extract": 17,
+          "resolve": 1384,
+          "verify": 9,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 1,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:16.073Z",
+      "load": [
+        2.34,
+        2.37,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.14386974899983035,
+      "lockWaitS": 0.005387551,
+      "timeWallS": 0.11,
+      "peakRssKb": 73704,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 1,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:16.707Z",
+      "load": [
+        2.34,
+        2.37,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.14395274400012567,
+      "lockWaitS": 0.004966137,
+      "timeWallS": 0.11,
+      "peakRssKb": 73084,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 2,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:17.390Z",
+      "load": [
+        2.23,
+        2.35,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.17482186899986119,
+      "lockWaitS": 0.005623017,
+      "timeWallS": 0.14,
+      "peakRssKb": 73496,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 2,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:18.106Z",
+      "load": [
+        2.23,
+        2.35,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.1454608700000681,
+      "lockWaitS": 0.005572039,
+      "timeWallS": 0.11,
+      "peakRssKb": 73340,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 3,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:18.773Z",
+      "load": [
+        2.23,
+        2.35,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.14196631500008516,
+      "lockWaitS": 0.005377622,
+      "timeWallS": 0.11,
+      "peakRssKb": 73688,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 3,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:19.432Z",
+      "load": [
+        2.23,
+        2.35,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.14023819699999876,
+      "lockWaitS": 0.005046982,
+      "timeWallS": 0.11,
+      "peakRssKb": 73364,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 4,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:20.094Z",
+      "load": [
+        2.23,
+        2.35,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.1453786100000143,
+      "lockWaitS": 0.005232011,
+      "timeWallS": 0.11,
+      "peakRssKb": 73696,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 4,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:20.750Z",
+      "load": [
+        2.23,
+        2.35,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.1421173870000057,
+      "lockWaitS": 0.006209585,
+      "timeWallS": 0.11,
+      "peakRssKb": 73896,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 5,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:21.407Z",
+      "load": [
+        2.23,
+        2.35,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 0.14208404300012625,
+      "lockWaitS": 0.005117058,
+      "timeWallS": 0.11,
+      "peakRssKb": 73212,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 5,
+      "command": "impact cli/src/lib/config.ts#loadConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T06:08:22.036Z",
+      "load": [
+        2.29,
+        2.36,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 0.13553958599991164,
+      "lockWaitS": 0.005892798,
+      "timeWallS": 0.1,
+      "peakRssKb": 73352,
+      "result": {
+        "kind": "result",
+        "target": "cli/src/lib/config.ts#loadConfig",
+        "byDepthCounts": [
+          7,
+          1
+        ],
+        "tests": 0,
+        "verdictLevel": "low",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "69fd8f415cd72b6fa3e3ccd33dc1e91f75b9b62a93d9094d699f80943ef289bb",
+          "includesUntracked": true
+        },
+        "scannedFiles": 317
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:23.953Z",
+      "load": [
+        2.29,
+        2.36,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.398838299999945,
+      "lockWaitS": 0.004910008,
+      "timeWallS": 1.36,
+      "peakRssKb": 306836,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 100,
+          "program": 771,
+          "extract": 6,
+          "resolve": 54,
+          "verify": 5,
+          "publish": 3
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:25.976Z",
+      "load": [
+        2.29,
+        2.36,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.5180797790000216,
+      "lockWaitS": 0.005711818,
+      "timeWallS": 1.48,
+      "peakRssKb": 347660,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 95,
+          "program": 883,
+          "extract": 7,
+          "resolve": 60,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:28.922Z",
+      "load": [
+        2.27,
+        2.35,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.447816756000044,
+      "lockWaitS": 0.005524465,
+      "timeWallS": 1.41,
+      "peakRssKb": 348884,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 102,
+          "program": 818,
+          "extract": 5,
+          "resolve": 53,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:31.593Z",
+      "load": [
+        2.27,
+        2.35,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.3486906350001227,
+      "lockWaitS": 0.00455096,
+      "timeWallS": 1.31,
+      "peakRssKb": 309560,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 759,
+          "extract": 6,
+          "resolve": 53,
+          "verify": 6,
+          "publish": 3
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:34.548Z",
+      "load": [
+        2.17,
+        2.33,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.6105082080001012,
+      "lockWaitS": 0.005509748,
+      "timeWallS": 1.57,
+      "peakRssKb": 337824,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 124,
+          "program": 890,
+          "extract": 7,
+          "resolve": 70,
+          "verify": 6,
+          "publish": 3
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:37.308Z",
+      "load": [
+        2.32,
+        2.36,
+        1.82
+      ],
+      "exit": 0,
+      "wallS": 1.3993616979999934,
+      "lockWaitS": 0.006175254,
+      "timeWallS": 1.36,
+      "peakRssKb": 345784,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 803,
+          "extract": 6,
+          "resolve": 53,
+          "verify": 6,
+          "publish": 3
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:40.014Z",
+      "load": [
+        2.32,
+        2.36,
+        1.82
+      ],
+      "exit": 0,
+      "wallS": 1.3625178459999152,
+      "lockWaitS": 0.004898897,
+      "timeWallS": 1.33,
+      "peakRssKb": 344504,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 89,
+          "program": 781,
+          "extract": 6,
+          "resolve": 55,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:42.819Z",
+      "load": [
+        2.29,
+        2.35,
+        1.82
+      ],
+      "exit": 0,
+      "wallS": 1.4005423449999652,
+      "lockWaitS": 0.005509086,
+      "timeWallS": 1.36,
+      "peakRssKb": 321832,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 96,
+          "program": 758,
+          "extract": 6,
+          "resolve": 54,
+          "verify": 6,
+          "publish": 3
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:45.532Z",
+      "load": [
+        2.29,
+        2.35,
+        1.82
+      ],
+      "exit": 0,
+      "wallS": 1.3367278149998747,
+      "lockWaitS": 0.00520089,
+      "timeWallS": 1.3,
+      "peakRssKb": 311580,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 746,
+          "extract": 6,
+          "resolve": 52,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "body",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T06:08:48.360Z",
+      "load": [
+        2.19,
+        2.33,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.4241782900001854,
+      "lockWaitS": 0.005652462,
+      "timeWallS": 1.38,
+      "peakRssKb": 345448,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 81,
+          "program": 827,
+          "extract": 8,
+          "resolve": 56,
+          "verify": 5,
+          "publish": 3
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:08:51.609Z",
+      "load": [
+        2.19,
+        2.33,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.7177090820001903,
+      "lockWaitS": 0.005694836,
+      "timeWallS": 1.68,
+      "peakRssKb": 349348,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 100,
+          "program": 809,
+          "extract": 6,
+          "resolve": 330,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:08:54.798Z",
+      "load": [
+        2.17,
+        2.32,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.710107240999816,
+      "lockWaitS": 0.005197434,
+      "timeWallS": 1.67,
+      "peakRssKb": 353412,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 94,
+          "program": 817,
+          "extract": 7,
+          "resolve": 294,
+          "verify": 8,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:08:58.231Z",
+      "load": [
+        2.16,
+        2.32,
+        1.82
+      ],
+      "exit": 0,
+      "wallS": 1.7460585280000231,
+      "lockWaitS": 0.005777846,
+      "timeWallS": 1.71,
+      "peakRssKb": 347740,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 890,
+          "extract": 7,
+          "resolve": 314,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:09:01.669Z",
+      "load": [
+        2.16,
+        2.32,
+        1.82
+      ],
+      "exit": 0,
+      "wallS": 1.6943732869999948,
+      "lockWaitS": 0.00547435,
+      "timeWallS": 1.66,
+      "peakRssKb": 344464,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 97,
+          "program": 832,
+          "extract": 8,
+          "resolve": 301,
+          "verify": 7,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:09:05.082Z",
+      "load": [
+        2.06,
+        2.3,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.7604448889999185,
+      "lockWaitS": 0.005239776,
+      "timeWallS": 1.73,
+      "peakRssKb": 349080,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 103,
+          "program": 834,
+          "extract": 5,
+          "resolve": 322,
+          "verify": 6,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:09:08.334Z",
+      "load": [
+        1.98,
+        2.27,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.6010335250000935,
+      "lockWaitS": 0.005634975,
+      "timeWallS": 1.56,
+      "peakRssKb": 349900,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 770,
+          "extract": 5,
+          "resolve": 277,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:09:11.569Z",
+      "load": [
+        1.98,
+        2.27,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.6746947510000318,
+      "lockWaitS": 0.004947391,
+      "timeWallS": 1.64,
+      "peakRssKb": 352304,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 90,
+          "program": 855,
+          "extract": 7,
+          "resolve": 290,
+          "verify": 8,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:09:14.942Z",
+      "load": [
+        1.98,
+        2.27,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.6579885270001833,
+      "lockWaitS": 0.005426627,
+      "timeWallS": 1.62,
+      "peakRssKb": 341396,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 95,
+          "program": 800,
+          "extract": 6,
+          "resolve": 277,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:09:18.203Z",
+      "load": [
+        1.98,
+        2.26,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.6511191529999487,
+      "lockWaitS": 0.005119194,
+      "timeWallS": 1.62,
+      "peakRssKb": 347260,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 781,
+          "extract": 8,
+          "resolve": 323,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "signature",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T06:09:21.442Z",
+      "load": [
+        1.98,
+        2.26,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.6688725470001808,
+      "lockWaitS": 0.005841874,
+      "timeWallS": 1.63,
+      "peakRssKb": 352892,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 7 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 7,
+        "reResolvedFiles": 6,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 857,
+          "edges": 1235,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 842,
+          "extract": 6,
+          "resolve": 288,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:25.073Z",
+      "load": [
+        1.9,
+        2.24,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.850324239999987,
+      "lockWaitS": 0.005223705,
+      "timeWallS": 1.81,
+      "peakRssKb": 351292,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 101,
+          "program": 788,
+          "extract": 5,
+          "resolve": 461,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:28.943Z",
+      "load": [
+        1.83,
+        2.22,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.0949053929999937,
+      "lockWaitS": 0.005485832,
+      "timeWallS": 2.05,
+      "peakRssKb": 375512,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 98,
+          "program": 918,
+          "extract": 4,
+          "resolve": 583,
+          "verify": 10,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:32.605Z",
+      "load": [
+        1.76,
+        2.2,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.761254663000116,
+      "lockWaitS": 0.005582337,
+      "timeWallS": 1.73,
+      "peakRssKb": 373576,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 768,
+          "extract": 5,
+          "resolve": 462,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:36.309Z",
+      "load": [
+        1.76,
+        2.2,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.7876287659998051,
+      "lockWaitS": 0.005935259,
+      "timeWallS": 1.75,
+      "peakRssKb": 353040,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 99,
+          "program": 785,
+          "extract": 4,
+          "resolve": 435,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:39.799Z",
+      "load": [
+        1.7,
+        2.18,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.7325264139999637,
+      "lockWaitS": 0.00559116,
+      "timeWallS": 1.7,
+      "peakRssKb": 368672,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 723,
+          "extract": 5,
+          "resolve": 445,
+          "verify": 5,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:43.143Z",
+      "load": [
+        1.65,
+        2.16,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.6790884429998696,
+      "lockWaitS": 0.005148629,
+      "timeWallS": 1.65,
+      "peakRssKb": 362688,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 744,
+          "extract": 4,
+          "resolve": 411,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:46.548Z",
+      "load": [
+        1.65,
+        2.16,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.6860080259998795,
+      "lockWaitS": 0.006078285,
+      "timeWallS": 1.65,
+      "peakRssKb": 365180,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 88,
+          "program": 749,
+          "extract": 4,
+          "resolve": 407,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:50.113Z",
+      "load": [
+        1.59,
+        2.14,
+        1.78
+      ],
+      "exit": 0,
+      "wallS": 1.8472700259999837,
+      "lockWaitS": 0.004861515,
+      "timeWallS": 1.81,
+      "peakRssKb": 370728,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 102,
+          "program": 779,
+          "extract": 5,
+          "resolve": 514,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:53.596Z",
+      "load": [
+        1.63,
+        2.14,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.714968623999972,
+      "lockWaitS": 0.005209287,
+      "timeWallS": 1.68,
+      "peakRssKb": 357140,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 730,
+          "extract": 6,
+          "resolve": 436,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "add",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T06:09:57.022Z",
+      "load": [
+        1.66,
+        2.14,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.7068645209998359,
+      "lockWaitS": 0.005116332,
+      "timeWallS": 1.67,
+      "peakRssKb": 362076,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 11 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 11,
+        "reResolvedFiles": 10,
+        "programs": 2,
+        "census": {
+          "scanned": 318,
+          "indexable": 114,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 318,
+          "file_index": 175,
+          "declarations": 858,
+          "edges": 1234,
+          "unresolved": 3664,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 212,
+          "markers": 209,
+          "declarations_fts": 744
+        },
+        "problems": [],
+        "phases": {
+          "scan": 88,
+          "program": 756,
+          "extract": 4,
+          "resolve": 423,
+          "verify": 8,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:00.594Z",
+      "load": [
+        1.66,
+        2.14,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.848060296999989,
+      "lockWaitS": 0.005609841,
+      "timeWallS": 1.81,
+      "peakRssKb": 369876,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 97,
+          "program": 715,
+          "extract": 3,
+          "resolve": 540,
+          "verify": 7,
+          "publish": 19
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:04.289Z",
+      "load": [
+        1.77,
+        2.15,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.8971477880000602,
+      "lockWaitS": 0.005128831,
+      "timeWallS": 1.86,
+      "peakRssKb": 361340,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 784,
+          "extract": 4,
+          "resolve": 551,
+          "verify": 7,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:08.796Z",
+      "load": [
+        1.78,
+        2.15,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.3042816859998276,
+      "lockWaitS": 0.005461454,
+      "timeWallS": 2.27,
+      "peakRssKb": 359756,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 120,
+          "program": 959,
+          "extract": 4,
+          "resolve": 681,
+          "verify": 9,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:13.019Z",
+      "load": [
+        1.8,
+        2.15,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.7997042029998265,
+      "lockWaitS": 0.005423626,
+      "timeWallS": 1.76,
+      "peakRssKb": 369816,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 682,
+          "extract": 4,
+          "resolve": 544,
+          "verify": 5,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:17.080Z",
+      "load": [
+        1.82,
+        2.14,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.945092883999925,
+      "lockWaitS": 0.006111509,
+      "timeWallS": 1.91,
+      "peakRssKb": 373928,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 101,
+          "program": 739,
+          "extract": 4,
+          "resolve": 587,
+          "verify": 9,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:20.947Z",
+      "load": [
+        1.82,
+        2.14,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.7355368669999298,
+      "lockWaitS": 0.005193647,
+      "timeWallS": 1.7,
+      "peakRssKb": 362744,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 94,
+          "program": 699,
+          "extract": 3,
+          "resolve": 506,
+          "verify": 8,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:24.720Z",
+      "load": [
+        2.07,
+        2.19,
+        1.82
+      ],
+      "exit": 0,
+      "wallS": 1.7413686079999897,
+      "lockWaitS": 0.0052004,
+      "timeWallS": 1.71,
+      "peakRssKb": 363144,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 685,
+          "extract": 3,
+          "resolve": 521,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:28.644Z",
+      "load": [
+        1.99,
+        2.17,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.850721419000067,
+      "lockWaitS": 0.005000244,
+      "timeWallS": 1.82,
+      "peakRssKb": 366596,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 98,
+          "program": 710,
+          "extract": 5,
+          "resolve": 578,
+          "verify": 8,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:32.486Z",
+      "load": [
+        1.91,
+        2.15,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.8130525089998264,
+      "lockWaitS": 0.004505778,
+      "timeWallS": 1.78,
+      "peakRssKb": 366560,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 113,
+          "program": 728,
+          "extract": 4,
+          "resolve": 529,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "delete",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T06:10:36.396Z",
+      "load": [
+        1.91,
+        2.15,
+        1.81
+      ],
+      "exit": 0,
+      "wallS": 1.784895574999973,
+      "lockWaitS": 0.005051567,
+      "timeWallS": 1.75,
+      "peakRssKb": 360628,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 9 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 9,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 316,
+          "indexable": 112,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 316,
+          "file_index": 173,
+          "declarations": 841,
+          "edges": 1178,
+          "unresolved": 3689,
+          "gap_sites": 18,
+          "name_tokens": 569,
+          "external_imports": 147,
+          "exports": 205,
+          "markers": 203,
+          "declarations_fts": 729
+        },
+        "problems": [],
+        "phases": {
+          "scan": 88,
+          "program": 720,
+          "extract": 3,
+          "resolve": 512,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:10:40.110Z",
+      "load": [
+        1.83,
+        2.13,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.6815654209998903,
+      "lockWaitS": 0.006013211,
+      "timeWallS": 1.64,
+      "peakRssKb": 363944,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 95,
+          "program": 720,
+          "extract": 6,
+          "resolve": 403,
+          "verify": 5,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:10:43.806Z",
+      "load": [
+        1.85,
+        2.13,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.6912781299999915,
+      "lockWaitS": 0.005467887,
+      "timeWallS": 1.66,
+      "peakRssKb": 360776,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 90,
+          "program": 790,
+          "extract": 6,
+          "resolve": 387,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:10:47.123Z",
+      "load": [
+        1.78,
+        2.11,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.6070467870000285,
+      "lockWaitS": 0.005608192,
+      "timeWallS": 1.57,
+      "peakRssKb": 360160,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 89,
+          "program": 730,
+          "extract": 5,
+          "resolve": 368,
+          "verify": 5,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:10:50.520Z",
+      "load": [
+        1.78,
+        2.11,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.6836087200001348,
+      "lockWaitS": 0.005370088,
+      "timeWallS": 1.65,
+      "peakRssKb": 362592,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 96,
+          "program": 748,
+          "extract": 6,
+          "resolve": 402,
+          "verify": 5,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:10:53.986Z",
+      "load": [
+        1.72,
+        2.09,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.7090127020000945,
+      "lockWaitS": 0.005411868,
+      "timeWallS": 1.67,
+      "peakRssKb": 354148,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 758,
+          "extract": 6,
+          "resolve": 404,
+          "verify": 7,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:10:57.269Z",
+      "load": [
+        1.74,
+        2.09,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.6410413469998166,
+      "lockWaitS": 0.005747768,
+      "timeWallS": 1.61,
+      "peakRssKb": 364504,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 89,
+          "program": 744,
+          "extract": 6,
+          "resolve": 376,
+          "verify": 6,
+          "publish": 3
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:11:00.566Z",
+      "load": [
+        1.74,
+        2.09,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 1.6668158559999429,
+      "lockWaitS": 0.005521386,
+      "timeWallS": 1.63,
+      "peakRssKb": 362948,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 780,
+          "extract": 7,
+          "resolve": 362,
+          "verify": 6,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:11:04.045Z",
+      "load": [
+        1.68,
+        2.07,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.7712282170001417,
+      "lockWaitS": 0.004712528,
+      "timeWallS": 1.73,
+      "peakRssKb": 351552,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 791,
+          "extract": 8,
+          "resolve": 418,
+          "verify": 8,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:11:07.493Z",
+      "load": [
+        1.63,
+        2.05,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.7106473220000042,
+      "lockWaitS": 0.00513038,
+      "timeWallS": 1.67,
+      "peakRssKb": 353344,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 93,
+          "program": 747,
+          "extract": 6,
+          "resolve": 392,
+          "verify": 7,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "rename",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T06:11:10.866Z",
+      "load": [
+        1.63,
+        2.05,
+        1.79
+      ],
+      "exit": 0,
+      "wallS": 1.7226295880000106,
+      "lockWaitS": 0.005234235,
+      "timeWallS": 1.69,
+      "peakRssKb": 362128,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 10 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 10,
+        "reResolvedFiles": 9,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1195,
+          "unresolved": 3734,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 204,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 808,
+          "extract": 5,
+          "resolve": 387,
+          "verify": 6,
+          "publish": 3
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:15.249Z",
+      "load": [
+        1.58,
+        2.04,
+        1.78
+      ],
+      "exit": 0,
+      "wallS": 2.6200319610000586,
+      "lockWaitS": 0.005528333,
+      "timeWallS": 2.59,
+      "peakRssKb": 400468,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 96,
+          "program": 672,
+          "extract": 16,
+          "resolve": 1381,
+          "verify": 7,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:19.947Z",
+      "load": [
+        1.53,
+        2.02,
+        1.78
+      ],
+      "exit": 0,
+      "wallS": 2.9309523440001066,
+      "lockWaitS": 0.005499978,
+      "timeWallS": 2.89,
+      "peakRssKb": 411052,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 100,
+          "program": 763,
+          "extract": 21,
+          "resolve": 1555,
+          "verify": 7,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:25.393Z",
+      "load": [
+        1.57,
+        2.02,
+        1.78
+      ],
+      "exit": 0,
+      "wallS": 2.609010639999993,
+      "lockWaitS": 0.005007125,
+      "timeWallS": 2.58,
+      "peakRssKb": 407240,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 674,
+          "extract": 16,
+          "resolve": 1375,
+          "verify": 7,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:31.163Z",
+      "load": [
+        1.84,
+        2.07,
+        1.8
+      ],
+      "exit": 0,
+      "wallS": 2.845036371000111,
+      "lockWaitS": 0.006054432,
+      "timeWallS": 2.81,
+      "peakRssKb": 402012,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 95,
+          "program": 699,
+          "extract": 20,
+          "resolve": 1494,
+          "verify": 7,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:37.025Z",
+      "load": [
+        2.5,
+        2.2,
+        1.84
+      ],
+      "exit": 0,
+      "wallS": 2.8796750139999205,
+      "lockWaitS": 0.005012407,
+      "timeWallS": 2.84,
+      "peakRssKb": 396680,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 96,
+          "program": 700,
+          "extract": 19,
+          "resolve": 1578,
+          "verify": 9,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:42.345Z",
+      "load": [
+        2.38,
+        2.18,
+        1.84
+      ],
+      "exit": 0,
+      "wallS": 2.5536564089998137,
+      "lockWaitS": 0.00640572,
+      "timeWallS": 2.52,
+      "peakRssKb": 409436,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 91,
+          "program": 694,
+          "extract": 16,
+          "resolve": 1302,
+          "verify": 7,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:47.682Z",
+      "load": [
+        2.27,
+        2.16,
+        1.83
+      ],
+      "exit": 0,
+      "wallS": 2.6229975880000276,
+      "lockWaitS": 0.005560715,
+      "timeWallS": 2.59,
+      "peakRssKb": 408628,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 89,
+          "program": 699,
+          "extract": 16,
+          "resolve": 1362,
+          "verify": 6,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:52.886Z",
+      "load": [
+        2.17,
+        2.14,
+        1.83
+      ],
+      "exit": 0,
+      "wallS": 2.5805441960000897,
+      "lockWaitS": 0.006014323,
+      "timeWallS": 2.55,
+      "peakRssKb": 401360,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 656,
+          "extract": 16,
+          "resolve": 1362,
+          "verify": 5,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:11:58.116Z",
+      "load": [
+        2.15,
+        2.14,
+        1.83
+      ],
+      "exit": 0,
+      "wallS": 2.6167122400000227,
+      "lockWaitS": 0.00546452,
+      "timeWallS": 2.58,
+      "peakRssKb": 401108,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 92,
+          "program": 662,
+          "extract": 17,
+          "resolve": 1380,
+          "verify": 7,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "corpus-b",
+      "case": "config",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:12:03.295Z",
+      "load": [
+        2.06,
+        2.12,
+        1.83
+      ],
+      "exit": 0,
+      "wallS": 2.6016002730000762,
+      "lockWaitS": 0.005431977,
+      "timeWallS": 2.57,
+      "peakRssKb": 410432,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 113,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 317,
+          "indexable": 113,
+          "orphan": 0,
+          "unindexed": 204,
+          "reasons": {
+            "secret": 2,
+            "outside-index-scope": 186,
+            "other-kind": 16
+          }
+        },
+        "counts": {
+          "files": 317,
+          "file_index": 174,
+          "declarations": 856,
+          "edges": 1234,
+          "unresolved": 3661,
+          "gap_sites": 19,
+          "name_tokens": 573,
+          "external_imports": 150,
+          "exports": 211,
+          "markers": 209,
+          "declarations_fts": 743
+        },
+        "problems": [],
+        "phases": {
+          "scan": 90,
+          "program": 675,
+          "extract": 18,
+          "resolve": 1378,
+          "verify": 7,
+          "publish": 7
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "corpus": {
+    "name": "forms",
+    "kind": "generated",
+    "census": {
+      "scanned": 3494,
+      "indexable": 2928,
+      "orphan": 0,
+      "unindexed": 566
+    },
+    "target": {
+      "probeWord": "model",
+      "symbol": "src/model0.ts#model0",
+      "name": "model0",
+      "file": "src/model0.ts",
+      "kind": "function",
+      "callers": 1,
+      "exported": true
+    },
+    "stock": {
+      "version": "5.9.3",
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "linked": true
+    }
+  },
+  "profiles": [
+    {
+      "case": "cold",
+      "exit": 0,
+      "wallS": 5.624620440999977,
+      "indexAction": "cold",
+      "phases": {
+        "scan": 664,
+        "program": 530,
+        "extract": 53,
+        "resolve": 3937,
+        "verify": 25,
+        "publish": 5
+      },
+      "resolvedFiles": 2928,
+      "profile": {
+        "samples": 5176,
+        "totalS": 5.484456,
+        "bucketsS": {
+          "native": 0.8083440000000001,
+          "node": 0.3447969999999999,
+          "compiler": 2.085293999999998,
+          "engine": 1.9346759999999996,
+          "store": 0.31134500000000004
+        },
+        "top": [
+          {
+            "fn": "ownersOfType",
+            "selfS": 0.33519
+          },
+          {
+            "fn": "canNameSymbol",
+            "selfS": 0.208717
+          },
+          {
+            "fn": "isBroadStringLike",
+            "selfS": 0.207538
+          },
+          {
+            "fn": "canNameSymbol",
+            "selfS": 0.194397
+          },
+          {
+            "fn": "some",
+            "selfS": 0.173496
+          },
+          {
+            "fn": "(garbage collector)",
+            "selfS": 0.169121
+          },
+          {
+            "fn": "(anonymous)",
+            "selfS": 0.165745
+          },
+          {
+            "fn": "idOf",
+            "selfS": 0.160935
+          },
+          {
+            "fn": "isBroadStringLike",
+            "selfS": 0.158291
+          },
+          {
+            "fn": "isBroadStringLike",
+            "selfS": 0.149542
+          },
+          {
+            "fn": "wrapSafe",
+            "selfS": 0.124276
+          },
+          {
+            "fn": "write",
+            "selfS": 0.121641
+          }
+        ],
+        "compilerTop": [
+          {
+            "fn": "some",
+            "selfS": 0.173496
+          },
+          {
+            "fn": "(anonymous)",
+            "selfS": 0.165745
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.082598
+          },
+          {
+            "fn": "maybeTypeOfKind",
+            "selfS": 0.074101
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.066786
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.066004
+          },
+          {
+            "fn": "getStringLiteralType",
+            "selfS": 0.033132
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.026549
+          }
+        ]
+      }
+    },
+    {
+      "case": "signature",
+      "exit": 0,
+      "wallS": 2.7481517780004068,
+      "indexAction": "update",
+      "phases": {
+        "scan": 738,
+        "program": 688,
+        "extract": 15,
+        "resolve": 871,
+        "verify": 26,
+        "publish": 6
+      },
+      "resolvedFiles": 2,
+      "profile": {
+        "samples": 2590,
+        "totalS": 2.61665,
+        "bucketsS": {
+          "native": 0.7948430000000003,
+          "node": 0.3015939999999999,
+          "compiler": 1.3624299999999985,
+          "other": 0.001111,
+          "engine": 0.12396399999999996,
+          "store": 0.032708
+        },
+        "top": [
+          {
+            "fn": "(garbage collector)",
+            "selfS": 0.134136
+          },
+          {
+            "fn": "wrapSafe",
+            "selfS": 0.127738
+          },
+          {
+            "fn": "fstat",
+            "selfS": 0.106988
+          },
+          {
+            "fn": "close",
+            "selfS": 0.106423
+          },
+          {
+            "fn": "read",
+            "selfS": 0.10065
+          },
+          {
+            "fn": "openFileHandle",
+            "selfS": 0.087459
+          },
+          {
+            "fn": "(program)",
+            "selfS": 0.079781
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.070144
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.069496
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.065497
+          },
+          {
+            "fn": "getStringLiteralType",
+            "selfS": 0.042362
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.039789
+          }
+        ],
+        "compilerTop": [
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.070144
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.069496
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.065497
+          },
+          {
+            "fn": "getStringLiteralType",
+            "selfS": 0.042362
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.039789
+          },
+          {
+            "fn": "reduceTemplates",
+            "selfS": 0.032161
+          },
+          {
+            "fn": "collect",
+            "selfS": 0.027992
+          },
+          {
+            "fn": "collect",
+            "selfS": 0.025825
+          }
+        ]
+      }
+    }
+  ]
+}

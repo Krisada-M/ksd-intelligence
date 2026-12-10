@@ -1,0 +1,94 @@
+[
+  {
+    "mode": "patched",
+    "deep": {
+      "exit": 0,
+      "wallS": 10.060637967000018,
+      "updateAction": "cold",
+      "coldAction": "cold",
+      "differences": {
+        "count": 0,
+        "onlyActive": [],
+        "onlyCold": []
+      },
+      "counterDifferences": {
+        "count": 0,
+        "files": []
+      }
+    },
+    "differential": {
+      "exit": 0,
+      "wallS": 10.385128671999905,
+      "report": {
+        "declarations": 300,
+        "references": 1839,
+        "covered": 1839,
+        "coveredBy": {
+          "edge": 1839,
+          "exportStatus": 0,
+          "recordOnly": 0
+        },
+        "skipped": {
+          "definition": 300,
+          "target is not an indexed declaration: property": 19,
+          "declaration name of a related symbol": 62
+        },
+        "docOnly": 0,
+        "missesCount": 0,
+        "misses": []
+      }
+    },
+    "template": {
+      "equal": true,
+      "stockMembers": 46,
+      "indexingMembers": 46,
+      "firstDifference": null
+    }
+  },
+  {
+    "mode": "stock",
+    "deep": {
+      "exit": 0,
+      "wallS": 10.0021730389999,
+      "updateAction": "cold",
+      "coldAction": "cold",
+      "differences": {
+        "count": 0,
+        "onlyActive": [],
+        "onlyCold": []
+      },
+      "counterDifferences": {
+        "count": 0,
+        "files": []
+      }
+    },
+    "differential": {
+      "exit": 0,
+      "wallS": 9.637569688999909,
+      "report": {
+        "declarations": 300,
+        "references": 1839,
+        "covered": 1839,
+        "coveredBy": {
+          "edge": 1839,
+          "exportStatus": 0,
+          "recordOnly": 0
+        },
+        "skipped": {
+          "definition": 300,
+          "target is not an indexed declaration: property": 19,
+          "declaration name of a related symbol": 62
+        },
+        "docOnly": 0,
+        "missesCount": 0,
+        "misses": []
+      }
+    },
+    "template": {
+      "equal": true,
+      "stockMembers": 46,
+      "indexingMembers": 46,
+      "firstDifference": null
+    }
+  }
+]

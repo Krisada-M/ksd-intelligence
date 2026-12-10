@@ -1,0 +1,90 @@
+[
+  {
+    "mode": "patched",
+    "deep": {
+      "exit": 0,
+      "wallS": 4.279557827999815,
+      "updateAction": "cold",
+      "coldAction": "cold",
+      "differences": {
+        "count": 0,
+        "onlyActive": [],
+        "onlyCold": []
+      },
+      "counterDifferences": {
+        "count": 0,
+        "files": []
+      }
+    },
+    "differential": {
+      "exit": 0,
+      "wallS": 5.036126003999962,
+      "report": {
+        "declarations": 33,
+        "references": 96,
+        "covered": 96,
+        "coveredBy": {
+          "edge": 96,
+          "exportStatus": 0,
+          "recordOnly": 0
+        },
+        "skipped": {
+          "definition": 33
+        },
+        "docOnly": 0,
+        "missesCount": 0,
+        "misses": []
+      }
+    },
+    "template": {
+      "equal": true,
+      "stockMembers": 46,
+      "indexingMembers": 46,
+      "firstDifference": null
+    }
+  },
+  {
+    "mode": "stock",
+    "deep": {
+      "exit": 0,
+      "wallS": 4.409117690000217,
+      "updateAction": "cold",
+      "coldAction": "cold",
+      "differences": {
+        "count": 0,
+        "onlyActive": [],
+        "onlyCold": []
+      },
+      "counterDifferences": {
+        "count": 0,
+        "files": []
+      }
+    },
+    "differential": {
+      "exit": 0,
+      "wallS": 4.924113012999995,
+      "report": {
+        "declarations": 33,
+        "references": 96,
+        "covered": 96,
+        "coveredBy": {
+          "edge": 96,
+          "exportStatus": 0,
+          "recordOnly": 0
+        },
+        "skipped": {
+          "definition": 33
+        },
+        "docOnly": 0,
+        "missesCount": 0,
+        "misses": []
+      }
+    },
+    "template": {
+      "equal": true,
+      "stockMembers": 46,
+      "indexingMembers": 46,
+      "firstDifference": null
+    }
+  }
+]

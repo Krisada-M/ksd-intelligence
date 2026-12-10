@@ -1,0 +1,5008 @@
+{
+  "corpus": {
+    "name": "engine",
+    "kind": "engine",
+    "census": {
+      "scanned": 618,
+      "indexable": 140,
+      "orphan": 60,
+      "unindexed": 418
+    },
+    "target": {
+      "probeWord": "config",
+      "symbol": "src/core/kernel/config.ts#defaultConfig",
+      "name": "defaultConfig",
+      "file": "src/core/kernel/config.ts",
+      "kind": "function",
+      "callers": 11,
+      "exported": true
+    },
+    "stock": {
+      "version": "5.9.3",
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "linked": false
+    }
+  },
+  "records": [
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:49:27.691Z",
+      "load": [
+        1.27,
+        0.97,
+        0.5
+      ],
+      "exit": 0,
+      "wallS": 5.3463154740000025,
+      "lockWaitS": 0.004630358,
+      "timeWallS": 5.32,
+      "peakRssKb": 522992,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 136,
+          "program": 912,
+          "extract": 31,
+          "resolve": 3798,
+          "verify": 23,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:49:32.841Z",
+      "load": [
+        1.33,
+        0.99,
+        0.51
+      ],
+      "exit": 0,
+      "wallS": 5.148120320000002,
+      "lockWaitS": 0.004436474,
+      "timeWallS": 5.12,
+      "peakRssKb": 531660,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 125,
+          "program": 908,
+          "extract": 44,
+          "resolve": 3640,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:49:38.319Z",
+      "load": [
+        1.38,
+        1.01,
+        0.52
+      ],
+      "exit": 0,
+      "wallS": 5.477036397,
+      "lockWaitS": 0.005326724,
+      "timeWallS": 5.44,
+      "peakRssKb": 531556,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 139,
+          "program": 1003,
+          "extract": 43,
+          "resolve": 3798,
+          "verify": 25,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:49:44.452Z",
+      "load": [
+        1.35,
+        1.01,
+        0.52
+      ],
+      "exit": 0,
+      "wallS": 6.131560632,
+      "lockWaitS": 0.00457954,
+      "timeWallS": 6.1,
+      "peakRssKb": 522104,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 132,
+          "program": 1111,
+          "extract": 43,
+          "resolve": 4373,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:49:49.992Z",
+      "load": [
+        1.48,
+        1.04,
+        0.53
+      ],
+      "exit": 0,
+      "wallS": 5.539356832000005,
+      "lockWaitS": 0.004782221,
+      "timeWallS": 5.51,
+      "peakRssKb": 523328,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 135,
+          "program": 991,
+          "extract": 43,
+          "resolve": 3909,
+          "verify": 25,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:49:55.273Z",
+      "load": [
+        1.45,
+        1.04,
+        0.54
+      ],
+      "exit": 0,
+      "wallS": 5.280185086999998,
+      "lockWaitS": 0.004883527,
+      "timeWallS": 5.25,
+      "peakRssKb": 533764,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 124,
+          "program": 907,
+          "extract": 42,
+          "resolve": 3771,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:00.897Z",
+      "load": [
+        1.49,
+        1.05,
+        0.54
+      ],
+      "exit": 0,
+      "wallS": 5.623455535000001,
+      "lockWaitS": 0.0048386,
+      "timeWallS": 5.59,
+      "peakRssKb": 533636,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 124,
+          "program": 892,
+          "extract": 42,
+          "resolve": 4122,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:06.829Z",
+      "load": [
+        1.41,
+        1.05,
+        0.55
+      ],
+      "exit": 0,
+      "wallS": 5.931189742000003,
+      "lockWaitS": 0.004853418,
+      "timeWallS": 5.9,
+      "peakRssKb": 526688,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 145,
+          "program": 1011,
+          "extract": 37,
+          "resolve": 4262,
+          "verify": 25,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:12.387Z",
+      "load": [
+        1.46,
+        1.07,
+        0.56
+      ],
+      "exit": 0,
+      "wallS": 5.556668809000002,
+      "lockWaitS": 0.005442898,
+      "timeWallS": 5.53,
+      "peakRssKb": 523900,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 131,
+          "program": 905,
+          "extract": 46,
+          "resolve": 4010,
+          "verify": 25,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "cold",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --full --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:17.939Z",
+      "load": [
+        1.51,
+        1.08,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 5.551491206999999,
+      "lockWaitS": 0.005619059,
+      "timeWallS": 5.52,
+      "peakRssKb": 531932,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "full rebuild requested",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 129,
+          "program": 960,
+          "extract": 46,
+          "resolve": 3925,
+          "verify": 32,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 1,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:18.695Z",
+      "load": [
+        1.51,
+        1.08,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.158880839999998,
+      "lockWaitS": 0.005339368,
+      "timeWallS": 0.13,
+      "peakRssKb": 75476,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "6c49169052aeabf260f4847013dcd48fc306eb08a6bef9c1051e7ef71cd1edf8",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 1,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:19.436Z",
+      "load": [
+        1.51,
+        1.08,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.15563865900000382,
+      "lockWaitS": 0.005066861,
+      "timeWallS": 0.12,
+      "peakRssKb": 74988,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "247cc03b8d6da5b0d7c97bd48c113d6f6c8a560a12adcaaaca921a9eddc6310f",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 2,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:20.181Z",
+      "load": [
+        1.51,
+        1.08,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.14352803499999572,
+      "lockWaitS": 0.00540232,
+      "timeWallS": 0.11,
+      "peakRssKb": 75076,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "247cc03b8d6da5b0d7c97bd48c113d6f6c8a560a12adcaaaca921a9eddc6310f",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 2,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:20.889Z",
+      "load": [
+        1.51,
+        1.08,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.14622813399998996,
+      "lockWaitS": 0.005309255,
+      "timeWallS": 0.12,
+      "peakRssKb": 75176,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "6c49169052aeabf260f4847013dcd48fc306eb08a6bef9c1051e7ef71cd1edf8",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 3,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:21.582Z",
+      "load": [
+        1.55,
+        1.1,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.14910298799999874,
+      "lockWaitS": 0.005387882,
+      "timeWallS": 0.12,
+      "peakRssKb": 75296,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "6c49169052aeabf260f4847013dcd48fc306eb08a6bef9c1051e7ef71cd1edf8",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 3,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:22.271Z",
+      "load": [
+        1.55,
+        1.1,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.1437726369999873,
+      "lockWaitS": 0.005742406,
+      "timeWallS": 0.11,
+      "peakRssKb": 75708,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "247cc03b8d6da5b0d7c97bd48c113d6f6c8a560a12adcaaaca921a9eddc6310f",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 4,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:22.962Z",
+      "load": [
+        1.55,
+        1.1,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.15052799799999048,
+      "lockWaitS": 0.005281367,
+      "timeWallS": 0.12,
+      "peakRssKb": 75684,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "247cc03b8d6da5b0d7c97bd48c113d6f6c8a560a12adcaaaca921a9eddc6310f",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 4,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:23.697Z",
+      "load": [
+        1.55,
+        1.1,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.15324991199999932,
+      "lockWaitS": 0.005292147,
+      "timeWallS": 0.12,
+      "peakRssKb": 75620,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "6c49169052aeabf260f4847013dcd48fc306eb08a6bef9c1051e7ef71cd1edf8",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "patched",
+      "run": 5,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:24.387Z",
+      "load": [
+        1.55,
+        1.1,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.13674478700000328,
+      "lockWaitS": 0.005290975,
+      "timeWallS": 0.11,
+      "peakRssKb": 75556,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "6c49169052aeabf260f4847013dcd48fc306eb08a6bef9c1051e7ef71cd1edf8",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "nodrift",
+      "mode": "stock",
+      "run": 5,
+      "command": "impact src/core/kernel/config.ts#defaultConfig --root <corpus> --json",
+      "edit": null,
+      "at": "2026-12-10T05:50:25.043Z",
+      "load": [
+        1.55,
+        1.1,
+        0.57
+      ],
+      "exit": 0,
+      "wallS": 0.14258124499999394,
+      "lockWaitS": 0.005214185,
+      "timeWallS": 0.11,
+      "peakRssKb": 75492,
+      "result": {
+        "kind": "result",
+        "target": "src/core/kernel/config.ts#defaultConfig",
+        "byDepthCounts": [
+          11,
+          32
+        ],
+        "tests": 35,
+        "verdictLevel": "medium",
+        "completeness": "complete",
+        "completenessReasons": [],
+        "freshness": {
+          "workingTreeHash": "247cc03b8d6da5b0d7c97bd48c113d6f6c8a560a12adcaaaca921a9eddc6310f",
+          "includesUntracked": true
+        },
+        "scannedFiles": 618
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:27.583Z",
+      "load": [
+        1.58,
+        1.11,
+        0.58
+      ],
+      "exit": 0,
+      "wallS": 1.9945873220000068,
+      "lockWaitS": 0.005558932,
+      "timeWallS": 1.96,
+      "peakRssKb": 387020,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 136,
+          "program": 1249,
+          "extract": 10,
+          "resolve": 133,
+          "verify": 26,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:29.904Z",
+      "load": [
+        1.58,
+        1.11,
+        0.58
+      ],
+      "exit": 0,
+      "wallS": 1.7764762249999912,
+      "lockWaitS": 0.004519414,
+      "timeWallS": 1.75,
+      "peakRssKb": 395548,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 125,
+          "program": 1078,
+          "extract": 10,
+          "resolve": 121,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:33.614Z",
+      "load": [
+        1.54,
+        1.11,
+        0.58
+      ],
+      "exit": 0,
+      "wallS": 1.9054764580000045,
+      "lockWaitS": 0.004666588,
+      "timeWallS": 1.88,
+      "peakRssKb": 393424,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 123,
+          "program": 1186,
+          "extract": 12,
+          "resolve": 133,
+          "verify": 25,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:37.614Z",
+      "load": [
+        1.57,
+        1.13,
+        0.59
+      ],
+      "exit": 0,
+      "wallS": 1.9119388559999935,
+      "lockWaitS": 0.005831519,
+      "timeWallS": 1.88,
+      "peakRssKb": 385800,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 133,
+          "program": 1170,
+          "extract": 10,
+          "resolve": 124,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:41.349Z",
+      "load": [
+        1.77,
+        1.18,
+        0.61
+      ],
+      "exit": 0,
+      "wallS": 1.8849320260000095,
+      "lockWaitS": 0.005468692,
+      "timeWallS": 1.85,
+      "peakRssKb": 383952,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 134,
+          "program": 1170,
+          "extract": 9,
+          "resolve": 119,
+          "verify": 22,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:44.976Z",
+      "load": [
+        1.77,
+        1.18,
+        0.61
+      ],
+      "exit": 0,
+      "wallS": 1.7968186889999924,
+      "lockWaitS": 0.004818957,
+      "timeWallS": 1.77,
+      "peakRssKb": 395696,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 132,
+          "program": 1110,
+          "extract": 9,
+          "resolve": 116,
+          "verify": 23,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:48.706Z",
+      "load": [
+        1.79,
+        1.19,
+        0.62
+      ],
+      "exit": 0,
+      "wallS": 1.902583473000006,
+      "lockWaitS": 0.00498039,
+      "timeWallS": 1.87,
+      "peakRssKb": 396076,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 124,
+          "program": 1213,
+          "extract": 11,
+          "resolve": 122,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:52.419Z",
+      "load": [
+        1.8,
+        1.2,
+        0.63
+      ],
+      "exit": 0,
+      "wallS": 1.8423409860000102,
+      "lockWaitS": 0.00556574,
+      "timeWallS": 1.81,
+      "peakRssKb": 387136,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 131,
+          "program": 1127,
+          "extract": 10,
+          "resolve": 120,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:56.188Z",
+      "load": [
+        1.74,
+        1.2,
+        0.63
+      ],
+      "exit": 0,
+      "wallS": 1.8845191610000038,
+      "lockWaitS": 0.004848004,
+      "timeWallS": 1.85,
+      "peakRssKb": 386396,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 128,
+          "program": 1178,
+          "extract": 10,
+          "resolve": 121,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "body",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "comment",
+      "at": "2026-12-10T05:50:59.772Z",
+      "load": [
+        1.74,
+        1.2,
+        0.63
+      ],
+      "exit": 0,
+      "wallS": 1.7762962439999974,
+      "lockWaitS": 0.004987799,
+      "timeWallS": 1.75,
+      "peakRssKb": 395172,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 1 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 1,
+        "reResolvedFiles": 0,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 124,
+          "program": 1092,
+          "extract": 10,
+          "resolve": 123,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:51:07.011Z",
+      "load": [
+        1.93,
+        1.26,
+        0.65
+      ],
+      "exit": 0,
+      "wallS": 5.313268726999988,
+      "lockWaitS": 0.005063008,
+      "timeWallS": 5.28,
+      "peakRssKb": 566176,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 132,
+          "program": 1209,
+          "extract": 12,
+          "resolve": 3494,
+          "verify": 22,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:51:14.471Z",
+      "load": [
+        1.85,
+        1.25,
+        0.66
+      ],
+      "exit": 0,
+      "wallS": 5.611360094000004,
+      "lockWaitS": 0.016633093,
+      "timeWallS": 5.57,
+      "peakRssKb": 577432,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 124,
+          "program": 1189,
+          "extract": 11,
+          "resolve": 3823,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:51:25.174Z",
+      "load": [
+        2.25,
+        1.36,
+        0.7
+      ],
+      "exit": 0,
+      "wallS": 5.200274161000008,
+      "lockWaitS": 0.004889089,
+      "timeWallS": 5.17,
+      "peakRssKb": 576908,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 129,
+          "program": 1099,
+          "extract": 10,
+          "resolve": 3511,
+          "verify": 26,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:51:36.722Z",
+      "load": [
+        2.12,
+        1.38,
+        0.71
+      ],
+      "exit": 0,
+      "wallS": 5.863987947999995,
+      "lockWaitS": 0.006325925,
+      "timeWallS": 5.83,
+      "peakRssKb": 568480,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 144,
+          "program": 1279,
+          "extract": 10,
+          "resolve": 3831,
+          "verify": 36,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:51:48.243Z",
+      "load": [
+        2.32,
+        1.45,
+        0.74
+      ],
+      "exit": 0,
+      "wallS": 5.667277900000015,
+      "lockWaitS": 0.005637014,
+      "timeWallS": 5.64,
+      "peakRssKb": 567220,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 137,
+          "program": 1157,
+          "extract": 10,
+          "resolve": 3876,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:51:58.804Z",
+      "load": [
+        2.56,
+        1.53,
+        0.78
+      ],
+      "exit": 0,
+      "wallS": 5.279456069000007,
+      "lockWaitS": 0.005212899,
+      "timeWallS": 5.25,
+      "peakRssKb": 575336,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 129,
+          "program": 1207,
+          "extract": 11,
+          "resolve": 3471,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:52:09.598Z",
+      "load": [
+        2.4,
+        1.53,
+        0.79
+      ],
+      "exit": 0,
+      "wallS": 5.491173005999998,
+      "lockWaitS": 0.004653202,
+      "timeWallS": 5.46,
+      "peakRssKb": 578340,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 131,
+          "program": 1135,
+          "extract": 10,
+          "resolve": 3769,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:52:19.934Z",
+      "load": [
+        2.34,
+        1.54,
+        0.8
+      ],
+      "exit": 0,
+      "wallS": 5.063975808999996,
+      "lockWaitS": 0.004820947,
+      "timeWallS": 5.04,
+      "peakRssKb": 565340,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 126,
+          "program": 1095,
+          "extract": 9,
+          "resolve": 3370,
+          "verify": 25,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:52:30.492Z",
+      "load": [
+        2.29,
+        1.56,
+        0.81
+      ],
+      "exit": 0,
+      "wallS": 5.337412962999981,
+      "lockWaitS": 0.005221931,
+      "timeWallS": 5.31,
+      "peakRssKb": 568744,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 130,
+          "program": 1157,
+          "extract": 10,
+          "resolve": 3579,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "signature",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "exported probe function",
+      "at": "2026-12-10T05:52:41.165Z",
+      "load": [
+        2.37,
+        1.61,
+        0.85
+      ],
+      "exit": 0,
+      "wallS": 5.2700587839999935,
+      "lockWaitS": 0.005462691,
+      "timeWallS": 5.24,
+      "peakRssKb": 577440,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 140 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 1,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2981,
+          "edges": 9308,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 128,
+          "program": 1194,
+          "extract": 12,
+          "resolve": 3489,
+          "verify": 28,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:52:52.013Z",
+      "load": [
+        2.32,
+        1.63,
+        0.86
+      ],
+      "exit": 0,
+      "wallS": 5.494763449999999,
+      "lockWaitS": 0.005219483,
+      "timeWallS": 5.47,
+      "peakRssKb": 566248,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 144,
+          "program": 1244,
+          "extract": 8,
+          "resolve": 3589,
+          "verify": 25,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:53:04.135Z",
+      "load": [
+        2.34,
+        1.66,
+        0.88
+      ],
+      "exit": 0,
+      "wallS": 6.192077026999992,
+      "lockWaitS": 0.004943663,
+      "timeWallS": 6.16,
+      "peakRssKb": 574928,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 142,
+          "program": 1331,
+          "extract": 8,
+          "resolve": 4224,
+          "verify": 27,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:53:15.375Z",
+      "load": [
+        2.36,
+        1.68,
+        0.89
+      ],
+      "exit": 0,
+      "wallS": 5.699055831000005,
+      "lockWaitS": 0.005251438,
+      "timeWallS": 5.67,
+      "peakRssKb": 576908,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 129,
+          "program": 1272,
+          "extract": 7,
+          "resolve": 3817,
+          "verify": 30,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:53:26.096Z",
+      "load": [
+        2.37,
+        1.71,
+        0.91
+      ],
+      "exit": 0,
+      "wallS": 5.286029008999991,
+      "lockWaitS": 0.006692372,
+      "timeWallS": 5.25,
+      "peakRssKb": 565396,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 149,
+          "program": 1178,
+          "extract": 6,
+          "resolve": 3426,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:53:36.825Z",
+      "load": [
+        2.29,
+        1.72,
+        0.93
+      ],
+      "exit": 0,
+      "wallS": 5.4085028249999745,
+      "lockWaitS": 0.00505083,
+      "timeWallS": 5.38,
+      "peakRssKb": 565660,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 133,
+          "program": 1157,
+          "extract": 7,
+          "resolve": 3641,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:53:47.909Z",
+      "load": [
+        2.39,
+        1.77,
+        0.95
+      ],
+      "exit": 0,
+      "wallS": 5.6213731789999875,
+      "lockWaitS": 0.005202914,
+      "timeWallS": 5.59,
+      "peakRssKb": 577728,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 124,
+          "program": 1146,
+          "extract": 6,
+          "resolve": 3829,
+          "verify": 40,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:53:58.652Z",
+      "load": [
+        2.33,
+        1.77,
+        0.96
+      ],
+      "exit": 0,
+      "wallS": 5.182646142000041,
+      "lockWaitS": 0.005592798,
+      "timeWallS": 5.15,
+      "peakRssKb": 578540,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 131,
+          "program": 1124,
+          "extract": 7,
+          "resolve": 3460,
+          "verify": 26,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:54:09.514Z",
+      "load": [
+        2.36,
+        1.8,
+        0.98
+      ],
+      "exit": 0,
+      "wallS": 5.513413568999968,
+      "lockWaitS": 0.00780718,
+      "timeWallS": 5.48,
+      "peakRssKb": 564552,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 141,
+          "program": 1208,
+          "extract": 6,
+          "resolve": 3673,
+          "verify": 25,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:54:21.213Z",
+      "load": [
+        2.35,
+        1.82,
+        1
+      ],
+      "exit": 0,
+      "wallS": 6.0977202379999795,
+      "lockWaitS": 0.006276299,
+      "timeWallS": 6.06,
+      "peakRssKb": 568660,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 146,
+          "program": 1322,
+          "extract": 6,
+          "resolve": 4045,
+          "verify": 28,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "add",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "new file",
+      "at": "2026-12-10T05:54:32.733Z",
+      "load": [
+        2.44,
+        1.86,
+        1.02
+      ],
+      "exit": 0,
+      "wallS": 5.547352099000011,
+      "lockWaitS": 0.004724175,
+      "timeWallS": 5.52,
+      "peakRssKb": 575512,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 0 removed · 141 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 141,
+        "reResolvedFiles": 140,
+        "programs": 2,
+        "census": {
+          "scanned": 619,
+          "indexable": 141,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 619,
+          "file_index": 269,
+          "declarations": 2982,
+          "edges": 9307,
+          "unresolved": 9266,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 806,
+          "markers": 571,
+          "declarations_fts": 2841
+        },
+        "problems": [],
+        "phases": {
+          "scan": 130,
+          "program": 1198,
+          "extract": 6,
+          "resolve": 3733,
+          "verify": 24,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:54:44.227Z",
+      "load": [
+        2.37,
+        1.87,
+        1.04
+      ],
+      "exit": 0,
+      "wallS": 5.625254749999963,
+      "lockWaitS": 0.00513362,
+      "timeWallS": 5.59,
+      "peakRssKb": 585036,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 143,
+          "program": 995,
+          "extract": 7,
+          "resolve": 3975,
+          "verify": 23,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:54:55.100Z",
+      "load": [
+        2.3,
+        1.87,
+        1.05
+      ],
+      "exit": 0,
+      "wallS": 5.550402172999981,
+      "lockWaitS": 0.005346813,
+      "timeWallS": 5.52,
+      "peakRssKb": 597024,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 126,
+          "program": 916,
+          "extract": 6,
+          "resolve": 4047,
+          "verify": 23,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:55:06.705Z",
+      "load": [
+        2.24,
+        1.88,
+        1.06
+      ],
+      "exit": 0,
+      "wallS": 5.858474863999989,
+      "lockWaitS": 0.005761254,
+      "timeWallS": 5.83,
+      "peakRssKb": 590240,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 133,
+          "program": 989,
+          "extract": 6,
+          "resolve": 4238,
+          "verify": 23,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:55:17.628Z",
+      "load": [
+        2.13,
+        1.87,
+        1.07
+      ],
+      "exit": 0,
+      "wallS": 5.494365649999993,
+      "lockWaitS": 0.006244567,
+      "timeWallS": 5.46,
+      "peakRssKb": 582836,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 141,
+          "program": 930,
+          "extract": 6,
+          "resolve": 3928,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:55:28.602Z",
+      "load": [
+        2.11,
+        1.87,
+        1.08
+      ],
+      "exit": 0,
+      "wallS": 5.518202035000024,
+      "lockWaitS": 0.00493133,
+      "timeWallS": 5.49,
+      "peakRssKb": 579252,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 140,
+          "program": 911,
+          "extract": 6,
+          "resolve": 3991,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:55:40.741Z",
+      "load": [
+        2.34,
+        1.93,
+        1.1
+      ],
+      "exit": 0,
+      "wallS": 6.342008230999985,
+      "lockWaitS": 0.005174931,
+      "timeWallS": 6.31,
+      "peakRssKb": 585372,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 136,
+          "program": 1053,
+          "extract": 9,
+          "resolve": 4613,
+          "verify": 27,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:55:52.276Z",
+      "load": [
+        2.26,
+        1.93,
+        1.12
+      ],
+      "exit": 0,
+      "wallS": 5.621448120999965,
+      "lockWaitS": 0.004771826,
+      "timeWallS": 5.59,
+      "peakRssKb": 585820,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 131,
+          "program": 956,
+          "extract": 6,
+          "resolve": 4047,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:56:02.998Z",
+      "load": [
+        2.22,
+        1.93,
+        1.13
+      ],
+      "exit": 0,
+      "wallS": 5.381423737999983,
+      "lockWaitS": 0.004829954,
+      "timeWallS": 5.35,
+      "peakRssKb": 577376,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 131,
+          "program": 967,
+          "extract": 6,
+          "resolve": 3808,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:56:14.480Z",
+      "load": [
+        2.03,
+        1.9,
+        1.13
+      ],
+      "exit": 0,
+      "wallS": 5.823377529999998,
+      "lockWaitS": 0.005211421,
+      "timeWallS": 5.79,
+      "peakRssKb": 582100,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 138,
+          "program": 1035,
+          "extract": 7,
+          "resolve": 4130,
+          "verify": 25,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "delete",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "file removed",
+      "at": "2026-12-10T05:56:25.357Z",
+      "load": [
+        1.95,
+        1.89,
+        1.13
+      ],
+      "exit": 0,
+      "wallS": 5.485121458999987,
+      "lockWaitS": 0.005743534,
+      "timeWallS": 5.45,
+      "peakRssKb": 584084,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "0 changed · 1 removed · 139 resolved",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 139,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 617,
+          "indexable": 139,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 617,
+          "file_index": 267,
+          "declarations": 2910,
+          "edges": 8924,
+          "unresolved": 9337,
+          "gap_sites": 326,
+          "name_tokens": 1209,
+          "external_imports": 506,
+          "exports": 781,
+          "markers": 537,
+          "declarations_fts": 2771
+        },
+        "problems": [],
+        "phases": {
+          "scan": 125,
+          "program": 937,
+          "extract": 7,
+          "resolve": 3957,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:56:36.387Z",
+      "load": [
+        1.81,
+        1.86,
+        1.13
+      ],
+      "exit": 0,
+      "wallS": 5.582641940000001,
+      "lockWaitS": 0.004713178,
+      "timeWallS": 5.55,
+      "peakRssKb": 570360,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 134,
+          "program": 1161,
+          "extract": 11,
+          "resolve": 3788,
+          "verify": 28,
+          "publish": 8
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:56:47.647Z",
+      "load": [
+        1.84,
+        1.87,
+        1.14
+      ],
+      "exit": 0,
+      "wallS": 5.767574956999975,
+      "lockWaitS": 0.005258261,
+      "timeWallS": 5.73,
+      "peakRssKb": 578416,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 126,
+          "program": 1206,
+          "extract": 11,
+          "resolve": 3959,
+          "verify": 24,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:56:59.741Z",
+      "load": [
+        2.17,
+        1.94,
+        1.17
+      ],
+      "exit": 0,
+      "wallS": 6.079039394000021,
+      "lockWaitS": 0.006893191,
+      "timeWallS": 6.04,
+      "peakRssKb": 580632,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 147,
+          "program": 1346,
+          "extract": 11,
+          "resolve": 4035,
+          "verify": 24,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:57:11.101Z",
+      "load": [
+        2.23,
+        1.96,
+        1.19
+      ],
+      "exit": 0,
+      "wallS": 5.555462095999974,
+      "lockWaitS": 0.005562831,
+      "timeWallS": 5.52,
+      "peakRssKb": 567708,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 138,
+          "program": 1207,
+          "extract": 10,
+          "resolve": 3711,
+          "verify": 28,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:57:21.960Z",
+      "load": [
+        2.02,
+        1.93,
+        1.19
+      ],
+      "exit": 0,
+      "wallS": 5.5003342909999775,
+      "lockWaitS": 0.006030855,
+      "timeWallS": 5.47,
+      "peakRssKb": 570584,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 135,
+          "program": 1182,
+          "extract": 10,
+          "resolve": 3683,
+          "verify": 24,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:57:33.119Z",
+      "load": [
+        2.09,
+        1.94,
+        1.2
+      ],
+      "exit": 0,
+      "wallS": 5.63089585500001,
+      "lockWaitS": 0.004752043,
+      "timeWallS": 5.6,
+      "peakRssKb": 583700,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 126,
+          "program": 1268,
+          "extract": 10,
+          "resolve": 3742,
+          "verify": 35,
+          "publish": 9
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:57:44.364Z",
+      "load": [
+        2.08,
+        1.95,
+        1.21
+      ],
+      "exit": 0,
+      "wallS": 5.516898994999996,
+      "lockWaitS": 0.005450283,
+      "timeWallS": 5.48,
+      "peakRssKb": 578028,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 133,
+          "program": 1271,
+          "extract": 10,
+          "resolve": 3609,
+          "verify": 22,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:57:55.685Z",
+      "load": [
+        2.23,
+        1.98,
+        1.23
+      ],
+      "exit": 0,
+      "wallS": 5.903479197999928,
+      "lockWaitS": 0.00588372,
+      "timeWallS": 5.87,
+      "peakRssKb": 570744,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 138,
+          "program": 1318,
+          "extract": 25,
+          "resolve": 3928,
+          "verify": 26,
+          "publish": 8
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:58:06.688Z",
+      "load": [
+        2.33,
+        2.02,
+        1.26
+      ],
+      "exit": 0,
+      "wallS": 5.618125269000069,
+      "lockWaitS": 0.005042082,
+      "timeWallS": 5.59,
+      "peakRssKb": 578380,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 137,
+          "program": 1154,
+          "extract": 10,
+          "resolve": 3830,
+          "verify": 26,
+          "publish": 7
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "rename",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "file renamed",
+      "at": "2026-12-10T05:58:18.303Z",
+      "load": [
+        2.28,
+        2.01,
+        1.26
+      ],
+      "exit": 0,
+      "wallS": 6.026785573999979,
+      "lockWaitS": 0.005348636,
+      "timeWallS": 6,
+      "peakRssKb": 578556,
+      "result": {
+        "kind": "index",
+        "action": "update",
+        "reason": "1 changed · 1 removed · 140 resolved",
+        "drift": {
+          "added": 1,
+          "changed": 0,
+          "deleted": 1
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": 139,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9052,
+          "unresolved": 9722,
+          "gap_sites": 328,
+          "name_tokens": 1231,
+          "external_imports": 506,
+          "exports": 795,
+          "markers": 538,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 148,
+          "program": 1339,
+          "extract": 10,
+          "resolve": 3952,
+          "verify": 29,
+          "publish": 8
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "patched",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T05:58:30.507Z",
+      "load": [
+        2.23,
+        2.01,
+        1.27
+      ],
+      "exit": 0,
+      "wallS": 6.299180795000051,
+      "lockWaitS": 0.005101248,
+      "timeWallS": 6.27,
+      "peakRssKb": 522392,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 141,
+          "program": 1032,
+          "extract": 47,
+          "resolve": 4569,
+          "verify": 27,
+          "publish": 6
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "stock",
+      "run": 1,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T05:58:41.768Z",
+      "load": [
+        2.03,
+        1.98,
+        1.27
+      ],
+      "exit": 0,
+      "wallS": 5.742995139000006,
+      "lockWaitS": 0.004992557,
+      "timeWallS": 5.71,
+      "peakRssKb": 533012,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 130,
+          "program": 1042,
+          "extract": 47,
+          "resolve": 4037,
+          "verify": 25,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "stock",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T05:58:53.272Z",
+      "load": [
+        1.94,
+        1.96,
+        1.27
+      ],
+      "exit": 0,
+      "wallS": 5.784693056000047,
+      "lockWaitS": 0.006056309,
+      "timeWallS": 5.75,
+      "peakRssKb": 533980,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 140,
+          "program": 1032,
+          "extract": 56,
+          "resolve": 4081,
+          "verify": 24,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "patched",
+      "run": 2,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T05:59:04.803Z",
+      "load": [
+        2.02,
+        1.98,
+        1.29
+      ],
+      "exit": 0,
+      "wallS": 5.875720450000022,
+      "lockWaitS": 0.006435456,
+      "timeWallS": 5.84,
+      "peakRssKb": 523416,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 144,
+          "program": 1016,
+          "extract": 44,
+          "resolve": 4177,
+          "verify": 25,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "patched",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T05:59:15.826Z",
+      "load": [
+        2.24,
+        2.03,
+        1.31
+      ],
+      "exit": 0,
+      "wallS": 5.48615281400003,
+      "lockWaitS": 0.00556787,
+      "timeWallS": 5.46,
+      "peakRssKb": 523052,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 140,
+          "program": 982,
+          "extract": 45,
+          "resolve": 3831,
+          "verify": 26,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "stock",
+      "run": 3,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T05:59:27.001Z",
+      "load": [
+        1.89,
+        1.96,
+        1.3
+      ],
+      "exit": 0,
+      "wallS": 5.657959142000065,
+      "lockWaitS": 0.005001065,
+      "timeWallS": 5.63,
+      "peakRssKb": 531948,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 131,
+          "program": 976,
+          "extract": 51,
+          "resolve": 4004,
+          "verify": 27,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "stock",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T05:59:39.331Z",
+      "load": [
+        1.98,
+        1.98,
+        1.31
+      ],
+      "exit": 0,
+      "wallS": 6.426696998000028,
+      "lockWaitS": 0.006110934,
+      "timeWallS": 6.39,
+      "peakRssKb": 532176,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 160,
+          "program": 1224,
+          "extract": 51,
+          "resolve": 4440,
+          "verify": 25,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "patched",
+      "run": 4,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T05:59:51.184Z",
+      "load": [
+        2.15,
+        2.02,
+        1.33
+      ],
+      "exit": 0,
+      "wallS": 5.721442581999931,
+      "lockWaitS": 0.005917806,
+      "timeWallS": 5.69,
+      "peakRssKb": 522020,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 135,
+          "program": 965,
+          "extract": 41,
+          "resolve": 4088,
+          "verify": 38,
+          "publish": 5
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "patched",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:00:02.352Z",
+      "load": [
+        2.05,
+        2,
+        1.34
+      ],
+      "exit": 0,
+      "wallS": 5.59108180299995,
+      "lockWaitS": 0.005541018,
+      "timeWallS": 5.56,
+      "peakRssKb": 524972,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 134,
+          "program": 958,
+          "extract": 43,
+          "resolve": 3979,
+          "verify": 26,
+          "publish": 4
+        }
+      }
+    },
+    {
+      "corpus": "engine",
+      "case": "config",
+      "mode": "stock",
+      "run": 5,
+      "command": "index --root <corpus> --json",
+      "edit": "impact.exclude pattern added",
+      "at": "2026-12-10T06:00:14.247Z",
+      "load": [
+        1.89,
+        1.97,
+        1.33
+      ],
+      "exit": 0,
+      "wallS": 5.830909180999966,
+      "lockWaitS": 0.005292728,
+      "timeWallS": 5.8,
+      "peakRssKb": 533352,
+      "result": {
+        "kind": "index",
+        "action": "cold",
+        "reason": "extractor stamp changed",
+        "drift": {
+          "added": 0,
+          "changed": 0,
+          "deleted": 0
+        },
+        "resolvedFiles": 140,
+        "reResolvedFiles": null,
+        "programs": 2,
+        "census": {
+          "scanned": 618,
+          "indexable": 140,
+          "orphan": 60,
+          "unindexed": 418,
+          "reasons": {
+            "outside-index-scope": 224,
+            "excluded": 143,
+            "no-tsconfig": 60,
+            "other-kind": 51
+          }
+        },
+        "counts": {
+          "files": 618,
+          "file_index": 268,
+          "declarations": 2980,
+          "edges": 9307,
+          "unresolved": 9263,
+          "gap_sites": 328,
+          "name_tokens": 1230,
+          "external_imports": 506,
+          "exports": 805,
+          "markers": 571,
+          "declarations_fts": 2840
+        },
+        "problems": [],
+        "phases": {
+          "scan": 139,
+          "program": 999,
+          "extract": 58,
+          "resolve": 4148,
+          "verify": 28,
+          "publish": 4
+        }
+      }
+    }
+  ]
+}
