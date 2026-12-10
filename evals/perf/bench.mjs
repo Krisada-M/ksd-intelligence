@@ -780,17 +780,24 @@ export function cleanup(home, corpus) {
 
 /**
  * One corpus end to end: every case, `runs` times, the two compilers alternating within each
- * run; then the oracles per compiler and the two profiles. Evidence is rewritten after each case
- * so an interrupted run keeps what it measured.
+ * run; then the oracles per compiler and the two profiles. Evidence is rewritten after each case,
+ * so with `resume` a run that was cut off (a reboot, a quota stop) keeps every finished case and
+ * redoes only the rest. A case counts as finished when the evidence holds all its records and
+ * none failed; the oracles and the profiles always run again.
  */
 export async function runCorpus(
   home,
   corpus,
   pin,
-  { runs, cases = CASES, modes = MODES, outDir, roots, timeoutS, differential },
+  { runs, cases = CASES, modes = MODES, outDir, roots, timeoutS, differential, resume = false },
 ) {
-  const records = [];
+  const kept = resume ? finishedCases(outDir, corpus, cases, runs, modes) : new Map();
+  let records = [...kept.values()].flat();
   for (const caseName of cases) {
+    if (kept.has(caseName)) {
+      console.error(`${corpus.name} ${caseName}: kept from the previous run`);
+      continue;
+    }
     for (let run = 1; run <= runs; run++) {
       // Alternate which compiler goes first, so neither always runs on a warmer page cache.
       const order = run % 2 === 1 ? modes : [...modes].reverse();
@@ -809,6 +816,7 @@ export async function runCorpus(
       scrub({ corpus: corpusPin(corpus), records }, roots),
     );
   }
+  records = records.filter((record) => cases.includes(record.case));
   const oracles = [];
   for (const mode of modes) {
     oracles.push(await runOracles(home, corpus, mode, pin, { timeoutS, differential }));
@@ -824,6 +832,30 @@ export async function runCorpus(
     scrub({ corpus: corpusPin(corpus), profiles }, roots),
   );
   return { records, oracles, profiles };
+}
+
+/**
+ * The cases a previous run finished, read from the per-corpus evidence file: every record of the
+ * case for this corpus, `runs` × `modes`, and none failed. Anything less is measured again.
+ */
+function finishedCases(outDir, corpus, cases, runs, modes) {
+  const file = join(outDir, `${corpus.name}-runs.json`);
+  if (!existsSync(file)) return new Map();
+  let previous;
+  try {
+    previous = JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return new Map();
+  }
+  if (!Array.isArray(previous.records)) return new Map();
+  const kept = new Map();
+  for (const caseName of cases) {
+    const records = previous.records.filter((record) => record.case === caseName);
+    const expected = runs * modes.length;
+    if (records.length !== expected || records.some((record) => record.exit !== 0)) continue;
+    kept.set(caseName, records);
+  }
+  return kept;
 }
 
 export function corpusPin(corpus) {

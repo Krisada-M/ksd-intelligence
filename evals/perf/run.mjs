@@ -3,9 +3,10 @@
 //
 //   node evals/perf/run.mjs [--corpora engine,work-sure,corpus-b,forms] [--runs 5]
 //                           [--source work-sure=<path>] [--source corpus-b=<path>]
-//                           [--cases cold,nodrift,...] [--differential 300] [--out <dir>]
+//                           [--cases cold,nodrift,...] [--differential 300] [--out <dir>] [--resume]
 //
 // `engine` and `forms` need no source; a git corpus without --source is skipped and recorded.
+// `--resume` keeps every finished case of a cut-off run (a reboot) and measures only the rest.
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
@@ -34,6 +35,7 @@ export function parseArgs(argv) {
     sources: {},
     out: join(engineRoot, 'docs/research/perf-01'),
     small: false,
+    resume: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const value = argv[i + 1];
@@ -45,6 +47,9 @@ export function parseArgs(argv) {
     else if (argv[i] === '--source') {
       const [name, path] = value.split(/=(.*)/s);
       opts.sources[name] = path;
+    } else if (argv[i] === '--resume') {
+      opts.resume = true;
+      i -= 1;
     } else if (argv[i] === '--small') {
       // The test fixture: the forms generator's small census.
       opts.small = true;
@@ -132,7 +137,9 @@ export async function main(argv = process.argv.slice(2)) {
         outDir: opts.out,
         roots: scrubRoots,
         differential: opts.differential,
+        resume: opts.resume,
       });
+      const finished = new Date().toISOString();
       summaryOut.corpora[name] = {
         census: corpus.census,
         target: corpus.target === null ? null : { symbol: corpus.target.symbol },
@@ -155,6 +162,18 @@ export async function main(argv = process.argv.slice(2)) {
           compilerTop: p.profile?.compilerTop.slice(0, 5) ?? null,
         })),
       };
+      // One summary per corpus, written as soon as that corpus is done: a cut-off run (a reboot)
+      // then still has the summary of everything it finished.
+      const corpusSummary = {
+        kind: 'perf-01-corpus',
+        started: summaryOut.started,
+        finished,
+        environment: { ...environment, corpora: corpora.filter((c) => c.name === name) },
+        compiler: pin,
+        load: hostLoad(),
+        corpus: summaryOut.corpora[name],
+      };
+      writeEvidence(opts.out, `${name}-summary`, scrub(corpusSummary, scrubRoots));
       cleanup(home, corpus);
     }
     summaryOut.finished = new Date().toISOString();

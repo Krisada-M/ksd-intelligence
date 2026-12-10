@@ -9,9 +9,10 @@ it('parseArgs rejects unknown corpora, cases and run counts', () => {
   assert.throws(() => parseArgs(['--corpora', 'nope']), /unknown corpus/);
   assert.throws(() => parseArgs(['--cases', 'nope']), /unknown case/);
   assert.throws(() => parseArgs(['--runs', '0']), /runs/);
-  const opts = parseArgs(['--source', 'corpus-b=/x=y', '--small']);
+  const opts = parseArgs(['--source', 'corpus-b=/x=y', '--small', '--resume']);
   assert.equal(opts.sources['corpus-b'], '/x=y');
   assert.equal(opts.small, true);
+  assert.equal(opts.resume, true);
 });
 
 it('tabulate summarises successful runs and counts failures per case and mode', () => {
