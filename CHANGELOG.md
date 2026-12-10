@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased — D70 engineering composition
+## 1.2.0 — faster indexing on large type-heavy repositories
+
+- Indexing uses a separately pinned and checksummed analysis compiler, `5.9.3-ksd.1`, built from the hash-pinned TypeScript 5.9.3 npm bytes. It bounds template-literal union reduction, which stalled resolve on React Native forms code: 31.99 s → 4.19 s on the public fixture, with an index identical to the stock-built one (#47).
+- `ei doctor --deep --differential` keeps unmodified TypeScript 5.9.3 as the oracle. An explicit workspace TypeScript override uses that compiler for both.
+- JSX attributes count as uses of the props member they set. A use through a declaration-less mapped key (`Record` over keys) relates to each literal member that key types; updates stay equal to a cold build (#47).
+- **Upgrade:** run `ei setup` again; the first index after upgrading is a full rebuild.
+- Development only, not in the npm package: a reproducible benchmark (`evals/perf/`) and a search evaluation harness (`evals/search-eval.mjs`), with recorded evidence under `docs/research/perf-01/` and `docs/research/perf-06/`.
+
+## 1.1.0 — UI polish and D70 engineering composition
 
 - Single OMP composition root using pinned erosiano-dev instead of the active v0.6 policy. Native ei_* discovery, new baseline/practice tools and updated companion CLI/ESLint exports. Retain original v0.6 tests as historical evidence, not a second runtime.
 - Add AGY-native balanced rule and on-demand engineering review skill; existing fixed-root MCP remains explicit per workspace. Live AGY host acceptance pending.
-
-## 1.1.0 — UI polish
-
 - Added compact result trees for terminal commands and expandable OMP tool results. Non-interactive, `--plain`, and JSON output retain their existing formats.
 - Added a measured terminal HUD for `ei index`, `ei setup`, and `ei doctor`, plus themed KSD status in OMP. Neither affects engineering decisions or policy.
 - Clarified index coverage, extraction limits, scope warnings, and rebuild reasons in the terminal HUD and status tree. Plain and JSON output are unchanged.

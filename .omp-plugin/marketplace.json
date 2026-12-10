@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Single-install erosiano-dev engineering core, ei_* intelligence tools and AGY/OMP skills",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "ksd-intelligence",
       "description": "Pinned erosiano-dev policy and practices, unified skills and native ei_* tools",
       "source": "./",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }
